@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+.DS_Store
+.vite
+coverage
+playwright-report
+test-results
+artbilder-*.png
+unsplash-contact.jpg
