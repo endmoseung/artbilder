@@ -9,3 +9,6 @@ playwright-report
 test-results
 artbilder-*.png
 unsplash-contact.jpg
+
+# Local Netlify folder
+.netlify
