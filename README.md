@@ -1,23 +1,26 @@
 # Artbilder
 
-Open-source MVP for an AI outfit decision agent. It helps a user who is bad at choosing clothes pick a look from three inputs: situation, weather, and vibe.
+Korean, body-profile-aware outfit decision service prototype. Artbilder helps users choose a silhouette and outfit formula from respectful body/profile attributes, situation, weather, and vibe.
 
-## Current v0
+## Current Slice
 
 - React + TypeScript + Vite
-- Context/weather/vibe outfit recommender
-- Fashion reference photos from public Unsplash-style image URLs/search links
-- Outfit formula, rationale, and shopping/search keywords
-- No paid API and no account system yet
+- Korean body-profile selector: height band, shoulder line, torso/leg proportion, fit preference
+- Respectful copy: profile data is used only for length, balance, and fit guidance, not body judgment
+- Rule-based ranking engine for top outfit plus 3 alternatives
+- Dynamic silhouette, top/bottom/outer/shoes formula, rationale, positive adjustment guidance, and searchable shopping keywords
+- Prominent public reference photos and source/search links
+- Profile and favorite look persisted in `localStorage`
+- Visible privacy note: body/profile data remains local to the browser
+- Free vs Pro boundary shown without payment, accounts, or a real API claim
 
-## Roadmap
+## Product Boundaries
 
-1. Replace static image references with image search API results.
-2. Add closet photo upload and category/color extraction.
-3. Recommend outfits from items the user already owns.
-4. Add affiliate/shopping handoff after validation.
+Artbilder does not call a real AI, image-search, closet, account, or payment API yet. The current implementation is a deterministic styling engine backed by curated reference photos and rules so the product behavior can be tested before adding external services.
 
-## Run locally
+Free currently includes profile storage, today’s ranked recommendation, 3 alternative looks, positive fit guidance, and shopping keywords. Pro is a disabled preview for future closet upload, capsule planning, and saved-look comparison.
+
+## Run Locally
 
 ```bash
 npm install
@@ -30,12 +33,20 @@ npm run dev
 npm run build
 ```
 
-## Preview production build
+## Playwright QA
+
+Build first, then run QA:
 
 ```bash
-npm run preview
+npm run build
+npm run qa:screenshot
 ```
 
-## Notes
+`qa-artbilder.mjs` verifies desktop and mobile screenshots, horizontal overflow, console/page errors, profile interactions, favorite/profile persistence, 3 alternative look cards, and image loading. If `QA_URL` is not set, it loads the production `dist` bundle through a file URL, which is useful in sandboxes that cannot bind localhost.
 
-The current version intentionally uses searched/reference-style remote photos to validate the product shape before connecting a real search or AI styling API.
+## Roadmap
+
+1. Add real image search only after API/provider selection.
+2. Add closet photo upload with explicit consent and local-first handling.
+3. Compare saved looks and seasonal capsule formulas.
+4. Add account/payment only after the Free/Pro contract is validated.
