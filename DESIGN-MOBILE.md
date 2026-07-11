@@ -10,6 +10,12 @@ Target: mobile-only product at exactly `390x844`. This is not the small version 
 - Rejected source: root `DESIGN.md` preserves Vercel/Linear/Pinterest. That direction is explicitly out of scope for this rebuild.
 - Lazyweb note: connector health was cancelled during this prep pass, so this contract is grounded in the provided local screenshots only.
 
+## 0.5 Implementation Stack
+
+- Mobile is implemented in `src/MobileExperience.tsx` with route layout in `src/styles/mobile.css` and `src/styles/mobile-result.css`.
+- User-facing controls use `src/components/ui/button.tsx`, a Tailwind CSS v4 + CVA primitive with `clsx`, `tailwind-merge`, and Radix Slot composition.
+- Mobile uses `Button` variants `primaryInk`, `softEditorial`, `choice`, `selectedChoice`, and `ghost`; route CSS may position controls and type anatomy but must not restyle button state recipes.
+
 ## 1. Product Intent
 
 Artbilder mobile is a fast style-director decision surface. The user should make one confident choice per screen and leave with one full-body outfit direction, not a dashboard, not a form dump, and not a body-judgment score.
@@ -90,11 +96,20 @@ The mobile product is warm editorial, not black SaaS. Accent is used for decisio
 - **Structure**: 3-4 pill or segmented choices in the lower safe zone.
 - **Reference**: Musinsa bottom filters and ThirdLove's single-step action.
 - **Rule**: target height 48px minimum, no tiny chips as primary controls.
+- **Implementation**: `MobileChoice` composes `Button` with `size="choice"` and switches only between `choice` and `selectedChoice`; secondary copy and the selected indicator are styled by the primitive variant.
 
 ### Verdict Sheet
 - **Structure**: fixed lower panel with title, formula, reason, primary CTA, and a handle to expand.
 - **Reference**: 29CM app overlay rhythm and Vogue mobile article hierarchy.
 - **Rule**: rationale starts collapsed; the first view stays image-led.
+- **Implementation**: bottom CTA uses `Button` `size="mobileCta"`; the rationale handle uses `variant="ghost"` and `size="sheet"`.
+
+### Mobile Button Inventory
+
+- Primary next/result CTA: `primaryInk` + `mobileCta`.
+- Saved favorite state: `softEditorial` + `mobileCta`.
+- Decision rows: `choice` or `selectedChoice` + `choice`.
+- Rationale handle: `ghost` + `sheet`.
 
 ## 6. Motion & Interaction
 

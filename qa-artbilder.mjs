@@ -14,6 +14,7 @@ function contentType(filePath) {
   if (extension === '.css') return 'text/css; charset=utf-8'
   if (extension === '.svg') return 'image/svg+xml'
   if (extension === '.png') return 'image/png'
+  if (extension === '.jpg' || extension === '.jpeg') return 'image/jpeg'
   return 'application/octet-stream'
 }
 
@@ -21,7 +22,7 @@ function serveDist() {
   const server = createServer((request, response) => {
     const requestUrl = new URL(request.url ?? '/', 'http://127.0.0.1')
     const pathname = decodeURIComponent(requestUrl.pathname)
-    const assetPath = pathname.startsWith('/assets/') ? resolve(distRoot, `.${pathname}`) : resolve(distRoot, 'index.html')
+    const assetPath = pathname.startsWith('/assets/') || pathname.startsWith('/models/') ? resolve(distRoot, `.${pathname}`) : resolve(distRoot, 'index.html')
 
     if (!assetPath.startsWith(distRoot) || !existsSync(assetPath) || !statSync(assetPath).isFile()) {
       response.writeHead(404)
@@ -122,6 +123,12 @@ async function collectMetrics(page) {
   }))
 }
 
+async function countBrokenLookPhotos(page) {
+  return page
+    .locator('.look-photo__image')
+    .evaluateAll((images) => images.filter((image) => image instanceof HTMLImageElement && image.naturalWidth === 0).length)
+}
+
 function assertNoOverflow(metrics, label) {
   const scrollWidth = Math.max(metrics.scrollWidth, metrics.bodyScrollWidth)
   if (scrollWidth > metrics.clientWidth) {
@@ -163,13 +170,15 @@ async function testMobile(browser, baseUrl) {
   await page.getByTestId('mobile-next').click()
 
   const favoriteLabel = await page.getByTestId('mobile-favorite').textContent()
-  const figureCount = await page.locator('svg.look-figure').count()
+  const photoCount = await page.locator('.look-photo__image').count()
+  const brokenPhotoCount = await countBrokenLookPhotos(page)
   const metrics = await collectMetrics(page)
   await page.screenshot({ path: resolve(artifactDir, 'artbilder-mobile.png'), fullPage: true })
   await context.close()
 
   assertNoOverflow(metrics, 'mobile')
-  if (figureCount < 1) throw new Error('Mobile result did not render a full-body SVG look')
+  if (photoCount < 1) throw new Error('Mobile result did not render a stock photo look')
+  if (brokenPhotoCount > 0) throw new Error(`Mobile stock photo failed to load: ${brokenPhotoCount}`)
   if (persistedSituation !== 'true' || persistedSilhouette !== 'true' || persistedCondition !== 'true') {
     throw new Error(`Mobile profile did not persist after reload: ${JSON.stringify({ persistedCondition, persistedSilhouette, persistedSituation })}`)
   }
@@ -211,14 +220,16 @@ async function testDesktop(browser, baseUrl) {
   const heightPressed = await page.getByTestId('desktop-height-150s').getAttribute('aria-pressed')
   const favoriteLabel = await page.getByTestId('desktop-favorite').textContent()
   const runwayCount = await page.locator('.runway-look').count()
-  const figureCount = await page.locator('svg.look-figure').count()
+  const photoCount = await page.locator('.look-photo__image').count()
+  const brokenPhotoCount = await countBrokenLookPhotos(page)
   const metrics = await collectMetrics(page)
   await page.screenshot({ path: resolve(artifactDir, 'artbilder-desktop.png'), fullPage: true })
   await context.close()
 
   assertNoOverflow(metrics, 'desktop')
   if (runwayCount !== 3) throw new Error(`Desktop must show exactly 3 runway looks, found ${runwayCount}`)
-  if (figureCount < 3) throw new Error(`Desktop full-body figure count too low: ${figureCount}`)
+  if (photoCount < 3) throw new Error(`Desktop stock photo count too low: ${photoCount}`)
+  if (brokenPhotoCount > 0) throw new Error(`Desktop stock photo failed to load: ${brokenPhotoCount}`)
   if (activeLookPressed !== 'true' || heightPressed !== 'true') {
     throw new Error(`Desktop profile/look did not persist after reload: ${JSON.stringify({ activeLookPressed, heightPressed })}`)
   }

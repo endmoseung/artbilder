@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { desktopFits, desktopHeights, desktopLabels, desktopProportions, desktopRunwayIds, desktopShoulders, desktopSituations, looks } from './artbilderData'
+import { Button } from './components/ui/button'
 import { LookFigure } from './LookFigure'
 import { readStoredOption, readStoredString, removeStoredValue, writeStoredValue } from './storage'
 import type { DesktopProfile } from './artbilderData'
-import type { LookId } from './types'
+import type { Look, LookId } from './types'
 
 const desktopStorage = {
   favorite: 'artbilder.desktop.favorite',
@@ -98,7 +99,7 @@ function DesktopGroup({ children, label }: { readonly children: React.ReactNode;
 }
 
 function RailButton({ active, label, onClick, testId }: RailButtonProps) {
-  return <button aria-pressed={active} className="rail-button" data-testid={testId} type="button" onClick={onClick}>{label}</button>
+  return <Button aria-pressed={active} className="rail-button" data-testid={testId} size="rail" variant={active ? 'selectedChoice' : 'outlineFilter'} onClick={onClick}>{label}</Button>
 }
 
 type RailButtonProps = {
@@ -119,11 +120,7 @@ function RunwayStage({ activeLookId, onSelect }: RunwayStageProps) {
         {desktopRunwayIds.map((id) => {
           const look = looks[id]
           return (
-            <button key={id} aria-pressed={activeLookId === id} className="runway-look" data-testid={`desktop-look-${id}`} data-tone={look.tone} type="button" onClick={() => onSelect(id)}>
-              <span>{look.silhouette}</span>
-              <LookFigure className="desktop-figure" label={`${look.title} 전신 룩`} variant={look.figure} />
-              <strong>{look.number}</strong>
-            </button>
+            <RunwayLookButton key={id} active={activeLookId === id} look={look} lookId={id} onSelect={onSelect} />
           )
         })}
       </div>
@@ -141,6 +138,23 @@ type RunwayStageProps = {
   readonly onSelect: (lookId: LookId) => void
 }
 
+function RunwayLookButton({ active, look, lookId, onSelect }: RunwayLookButtonProps) {
+  return (
+    <Button aria-pressed={active} className="runway-look" data-testid={`desktop-look-${lookId}`} data-tone={look.tone} size="runway" variant={active ? 'selectedRunwayCard' : 'runwayCard'} onClick={() => onSelect(lookId)}>
+      <span>{look.silhouette}</span>
+      <LookFigure className="desktop-figure" label={`${look.title} 전신 룩`} variant={look.photo} />
+      <strong>{look.number}</strong>
+    </Button>
+  )
+}
+
+type RunwayLookButtonProps = {
+  readonly active: boolean
+  readonly look: Look
+  readonly lookId: LookId
+  readonly onSelect: (lookId: LookId) => void
+}
+
 function RationaleRail({ isFavorite, lookId, onFavorite, profile }: RationaleRailProps) {
   const look = looks[lookId]
   return (
@@ -152,7 +166,7 @@ function RationaleRail({ isFavorite, lookId, onFavorite, profile }: RationaleRai
       <section><h3>선택 근거</h3><p>{look.rationale}</p><p>{look.adjustment}</p></section>
       <section><h3>현재 프로필</h3><p>{desktopLabels.height[profile.height]} · {desktopLabels.shoulder[profile.shoulder]} · {desktopLabels.proportion[profile.proportion]} · {desktopLabels.fit[profile.fit]}</p></section>
       <section><h3>검색어</h3><div className="desktop-keywords">{look.keywords.map((word) => <span key={word}>{word}</span>)}</div></section>
-      <button className="desktop-save" type="button" onClick={onFavorite} data-testid="desktop-favorite">{isFavorite ? '즐겨찾기 저장됨' : '선택 룩 저장'}</button>
+      <Button className="desktop-save" size="desktopCta" variant={isFavorite ? 'softEditorial' : 'primaryInk'} onClick={onFavorite} data-testid="desktop-favorite">{isFavorite ? '즐겨찾기 저장됨' : '선택 룩 저장'}</Button>
     </aside>
   )
 }

@@ -1,5 +1,56 @@
 :root {
   --focus: #4c6d8f;
+  --ab-canvas: #f4efe7;
+  --ab-paper: #fffdf8;
+  --ab-ink: #151311;
+  --ab-ink-hover: #27231f;
+  --ab-ink-active: #050505;
+  --ab-muted: #716b63;
+  --ab-line: #d8d0c6;
+  --ab-clay: #a05b3d;
+  --ab-oxblood: #7f1d1d;
+  --ab-focus: #4c6d8f;
+  --ab-focus-offset: #fffdf8;
+  --ab-radius-button: 8px;
+  --ab-radius-choice: 6px;
+  --ab-radius-small: 4px;
+  --ab-button-primary: #151311;
+  --ab-button-primary-hover: #27231f;
+  --ab-button-primary-active: #050505;
+  --ab-button-primary-border: #151311;
+  --ab-button-primary-fg: #fffdf8;
+  --ab-button-soft: #fffaf2;
+  --ab-button-soft-border: #d4c4b2;
+  --ab-button-soft-hover: #f4eadc;
+  --ab-button-soft-hover-border: #bda990;
+  --ab-button-soft-active: #eee0cf;
+  --ab-button-filter-hover: rgba(21, 19, 17, .045);
+  --ab-button-filter-active: rgba(21, 19, 17, .075);
+  --ab-button-ghost-hover: rgba(21, 19, 17, .055);
+  --ab-button-ghost-active: rgba(21, 19, 17, .09);
+  --ab-button-choice: #fffaf2;
+  --ab-button-choice-hover: #f7efe3;
+  --ab-button-choice-active: #f0e4d4;
+  --ab-button-choice-secondary-fg: #716b63;
+  --ab-choice-hover-border: #c6b9aa;
+  --ab-button-selected: #641818;
+  --ab-button-selected-hover: #751d1d;
+  --ab-button-selected-active: #4e1111;
+  --ab-button-selected-border: #4e1111;
+  --ab-button-selected-fg: #fffdf8;
+  --ab-button-selected-secondary-fg: #f3dfd3;
+  --ab-button-selected-indicator: #fff3e7;
+  --ab-button-runway-hover-border: #7f1d1d;
+  --ab-button-runway-selected: #7f1d1d;
+  --ab-shadow-button-dark: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 18px rgba(21, 19, 17, .14);
+  --ab-shadow-button-dark-hover: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 22px rgba(21, 19, 17, .18);
+  --ab-shadow-button-dark-active: inset 0 2px 8px rgba(0, 0, 0, .2);
+  --ab-shadow-button-soft: inset 0 1px 0 rgba(255, 255, 255, .62), 0 1px 0 rgba(21, 19, 17, .04);
+  --ab-shadow-button-hairline: inset 0 1px 0 rgba(255, 255, 255, .36);
+  --ab-shadow-button-selected: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 20px rgba(100, 24, 24, .18);
+  --ab-shadow-runway-hover: inset 0 0 0 1px #7f1d1d, 0 10px 24px rgba(127, 29, 29, .12);
+  --ab-shadow-runway-selected: inset 0 0 0 3px #7f1d1d, 0 14px 30px rgba(127, 29, 29, .16);
+  --ab-shadow-runway-active: inset 0 0 0 3px #641818, 0 8px 18px rgba(127, 29, 29, .12);
   color: #151311;
   background: #f4efe7;
   font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
@@ -34,66 +85,45 @@ button {
   color: inherit;
 }
 
-button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-.look-figure {
+.look-photo {
   display: block;
-  overflow: visible;
+  margin: 0;
+  overflow: hidden;
+  background: #d9e5ef;
+  contain: paint;
 }
 
-.figure-shadow {
-  fill: rgba(0, 0, 0, .2);
+.look-photo__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.figure-skin {
-  fill: #c99070;
+.look-photo[data-photo-variant="city"] .look-photo__image {
+  object-position: 52% 50%;
 }
 
-.figure-hair,
-.figure-black {
-  fill: #050505;
+.look-photo[data-photo-variant="soft"] .look-photo__image {
+  object-position: 34% 50%;
 }
 
-.figure-cream {
-  fill: #fff7ea;
+.look-photo[data-photo-variant="balance"] .look-photo__image {
+  object-position: 48% 50%;
 }
 
-.figure-blue {
-  fill: #3f5870;
-}
-
-.figure-coat {
-  fill: #6f665b;
-}
-
-.figure-dark {
-  fill: #242424;
-}
-
-.figure-moss {
-  fill: #7b8965;
-}
-
-.figure-wine {
-  fill: #7f3835;
-}
-
-.figure-sage {
-  fill: #cfd6c6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  button,
-  a {
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 150ms ease;
-  }
-
-  button:active,
-  a:active {
-    transform: translateY(1px);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

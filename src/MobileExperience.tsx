@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { mobileConditionLabels, mobileConditions, mobileSilhouetteLabels, mobileSilhouettes, mobileSituationLabels, mobileSituations, resolveMobileLook } from './artbilderData'
+import { Button } from './components/ui/button'
 import { LookFigure } from './LookFigure'
 import { readStoredOption, readStoredString, removeStoredValue, writeStoredValue } from './storage'
 import type { MobileProfile } from './artbilderData'
@@ -78,7 +79,7 @@ function MobileDecision({ look, onNext, onProfile, profile, step }: MobileDecisi
       <section className="mobile-look-plate" data-tone={look.tone} aria-label="현재 전신 실루엣">
         <span className="mobile-kicker">오늘의 선</span>
         <span className="mobile-look-number">{look.number}</span>
-        <LookFigure className="mobile-figure" label={`${look.title} 전신 룩`} variant={look.figure} />
+        <LookFigure className="mobile-figure" label={`${look.title} 전신 룩`} variant={look.photo} />
         <div className="mobile-look-copy">
           <h1>{look.title}</h1>
           <p>{look.rationale}</p>
@@ -88,9 +89,9 @@ function MobileDecision({ look, onNext, onProfile, profile, step }: MobileDecisi
         <h2>{mobileQuestion(step)}</h2>
         <div className="mobile-choice-list">{renderMobileChoices(step, profile, onProfile)}</div>
         <p className="mobile-local-note">선택한 스타일 프로필은 이 브라우저에만 저장됩니다.</p>
-        <button className="mobile-fixed-cta" type="button" onClick={onNext} data-testid="mobile-next">
+        <Button className="mobile-fixed-cta" size="mobileCta" variant="primaryInk" onClick={onNext} data-testid="mobile-next">
           {step === 'condition' ? '오늘의 전신 룩 보기' : '다음 선택'}
-        </button>
+        </Button>
       </section>
     </>
   )
@@ -128,12 +129,13 @@ function renderMobileChoices(step: MobileStep, profile: MobileProfile, onProfile
 
 function MobileChoice({ active, label, onClick, testId }: MobileChoiceProps) {
   return (
-    <button aria-pressed={active} className="mobile-choice" data-testid={testId} type="button" onClick={onClick}>
+    <Button aria-pressed={active} className="mobile-choice" data-testid={testId} size="choice" variant={active ? 'selectedChoice' : 'choice'} onClick={onClick}>
       <span>
         <strong>{label[0]}</strong>
-        <small>{label[1]}</small>
+        <small data-button-secondary>{label[1]}</small>
       </span>
-    </button>
+      <span className="mobile-choice-dot" data-button-indicator aria-hidden="true" />
+    </Button>
   )
 }
 
@@ -152,12 +154,12 @@ function MobileVerdict({ expanded, isFavorite, look, onExpand, onFavorite }: Mob
           <p>서울의 오늘, 많이 걷는 일정</p>
           <h1>{look.shortTitle}의 균형</h1>
         </div>
-        <LookFigure className="mobile-result-figure" label={`${look.title} 결과 전신 룩`} variant={look.figure} />
+        <LookFigure className="mobile-result-figure" label={`${look.title} 결과 전신 룩`} variant={look.photo} />
       </section>
       <section className={`mobile-verdict-sheet ${expanded ? 'is-expanded' : ''}`} aria-label="추천 근거">
-        <button className="sheet-handle" type="button" aria-expanded={expanded} onClick={onExpand} data-testid="mobile-rationale-toggle">
+        <Button className="sheet-handle" size="sheet" variant="ghost" aria-expanded={expanded} onClick={onExpand} data-testid="mobile-rationale-toggle">
           추천 근거 {expanded ? '접기' : '펼치기'}
-        </button>
+        </Button>
         <div className="sheet-row">
           <h2 data-testid="mobile-result-title">{look.number} {look.title}</h2>
           <strong>{look.score}</strong>
@@ -170,9 +172,9 @@ function MobileVerdict({ expanded, isFavorite, look, onExpand, onFavorite }: Mob
             <div>{look.keywords.map((word) => <span key={word}>{word}</span>)}</div>
           </div>
         ) : null}
-        <button className="mobile-fixed-cta" type="button" onClick={onFavorite} data-testid="mobile-favorite">
+        <Button className="mobile-fixed-cta" size="mobileCta" variant={isFavorite ? 'softEditorial' : 'primaryInk'} onClick={onFavorite} data-testid="mobile-favorite">
           {isFavorite ? '즐겨찾기 저장됨' : '이 룩 저장'}
-        </button>
+        </Button>
       </section>
     </>
   )

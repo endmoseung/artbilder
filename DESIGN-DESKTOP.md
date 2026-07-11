@@ -10,6 +10,12 @@ Target: desktop-only product at exactly `1440x1000`. This is not a responsive ex
 - Obstructed but still useful captures: AnOther, Everlane, Nike, Numero, and Hypebeast contain cookie/newsletter overlays; only their underlying hierarchy and density are used.
 - Rejected source: root `DESIGN.md` preserves Vercel/Linear/Pinterest. That direction is explicitly out of scope for this rebuild.
 
+## 0.5 Implementation Stack
+
+- Desktop is implemented in `src/DesktopExperience.tsx` with fixed workspace geometry in `src/styles/desktop.css`.
+- User-facing controls use `src/components/ui/button.tsx`, a Tailwind CSS v4 + CVA primitive with `clsx`, `tailwind-merge`, and Radix Slot composition.
+- Desktop uses `Button` variants `outlineFilter`, `selectedChoice`, `runwayCard`, `selectedRunwayCard`, `primaryInk`, and `softEditorial`; route CSS may style the runway image-card layout and tone backgrounds but must not duplicate primitive button state recipes.
+
 ## 1. Product Intent
 
 Artbilder desktop is a wide editorial comparison workspace. The user compares multiple full-body looks, reads why each line works, and assembles a wearable formula. It should feel like a Korean fashion editor's worktable, not a SaaS dashboard.
@@ -75,11 +81,13 @@ The desktop product should use editorial black, warm paper, and a few fashion-ma
 - **Structure**: compact grouped controls, current context, privacy/local note.
 - **Reference**: W Concept category rail discipline, Vogue article metadata rail.
 - **Rule**: context is scannable, not a questionnaire page.
+- **Implementation**: rail choices compose `Button` with `size="rail"` and switch between `outlineFilter` and `selectedChoice`.
 
 ### Runway Comparison Stage
 - **Structure**: selected lead look plus 2-4 neighboring looks, each with number, silhouette label, and one reason.
 - **Reference**: `vogue-loewe.png`, `vogue-saint-laurent.png`, `vogue-ss-bottega.png`, `vogue-fw-chloe.png`.
 - **Rule**: multiple looks visible; full-body comparison is the product value.
+- **Implementation**: `RunwayLookButton` composes `Button` with `size="runway"` and switches between `runwayCard` and `selectedRunwayCard`; the desktop CSS owns image-card geometry and tone backgrounds only.
 
 ### Editorial Commerce Module
 - **Structure**: image-led story band, product formula, Korean merch copy.
@@ -90,6 +98,13 @@ The desktop product should use editorial black, warm paper, and a few fashion-ma
 - **Structure**: selected look name, silhouette formula, why it fits the chosen profile, keywords, alternatives.
 - **Reference**: Vogue text rail and Korean commerce category bands.
 - **Rule**: concise bullets and formulas, no long cards.
+- **Implementation**: save CTA uses `Button` `size="desktopCta"` with `primaryInk`; saved state switches to `softEditorial`.
+
+### Desktop Button Inventory
+
+- Profile filters: `outlineFilter` or `selectedChoice` + `rail`.
+- Runway look cards: composed `RunwayLookButton` using `runwayCard` or `selectedRunwayCard` + `runway`.
+- Save selected look: `primaryInk` or `softEditorial` + `desktopCta`.
 
 ## 6. Motion & Interaction
 

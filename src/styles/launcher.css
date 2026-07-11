@@ -42,15 +42,5 @@
 }
 
 .launcher-actions a {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid #050505;
-  padding: 0 18px;
-  font-weight: 800;
-}
-
-.launcher-actions a:first-child {
-  color: #fff;
-  background: #050505;
+  align-self: stretch;
 }

@@ -1,6 +1,6 @@
 export type LookId = 'city' | 'office' | 'weekend' | 'evening' | 'rain' | 'dress'
 
-export type FigureVariant = 'crop-wide' | 'long-jacket' | 'dress' | 'knit-wide' | 'black-satin' | 'rain-parka'
+export type LookPhotoVariant = 'soft' | 'city' | 'balance'
 
 export type Look = {
   readonly id: LookId
@@ -13,6 +13,6 @@ export type Look = {
   readonly adjustment: string
   readonly keywords: readonly string[]
   readonly score: string
-  readonly figure: FigureVariant
+  readonly photo: LookPhotoVariant
   readonly tone: string
 }

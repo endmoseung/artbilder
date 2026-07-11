@@ -135,36 +135,16 @@
 }
 
 .mobile-choice {
-  min-height: 52px;
-  border: 1px solid #ddd3c7;
-  background: #fffaf2;
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   text-align: left;
-  cursor: pointer;
 }
 
-.mobile-choice::after {
-  content: "";
+.mobile-choice-dot {
   width: 10px;
   height: 10px;
   border: 1px solid currentColor;
   border-radius: 999px;
   opacity: .55;
-}
-
-.mobile-choice[aria-pressed="true"] {
-  color: #fff;
-  background: #1d1b19;
-  border-color: #1d1b19;
-}
-
-.mobile-choice[aria-pressed="true"]::after {
-  background: #a05b3d;
-  border-color: #a05b3d;
-  opacity: 1;
 }
 
 .mobile-choice strong,
@@ -179,12 +159,7 @@
 
 .mobile-choice small {
   margin-top: 2px;
-  color: #716960;
   font-size: 12px;
-}
-
-.mobile-choice[aria-pressed="true"] small {
-  color: rgba(255, 255, 255, .72);
 }
 
 .mobile-local-note {
@@ -199,10 +174,4 @@
   left: 18px;
   right: 18px;
   bottom: 16px;
-  height: 58px;
-  border: 0;
-  background: #a05b3d;
-  color: #fff;
-  font-weight: 850;
-  cursor: pointer;
 }

@@ -72,7 +72,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '상의 끝은 허리선 근처에서 멈추고, 신발은 낮은 형태부터 고르면 전체가 가벼워져요.',
     keywords: ['크롭 셔츠', '핀턱 팬츠', '낮은 스니커즈'],
     score: '92%',
-    figure: 'crop-wide',
+    photo: 'city',
     tone: 'sky',
   },
   office: {
@@ -86,7 +86,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '재킷이 길어질수록 이너는 단순하게 두면 선이 복잡해지지 않습니다.',
     keywords: ['롱 재킷', '탱크톱', '스트레이트 팬츠'],
     score: '88%',
-    figure: 'long-jacket',
+    photo: 'balance',
     tone: 'sand',
   },
   dress: {
@@ -100,7 +100,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '원피스가 길다면 발목 주변은 밝거나 얇은 소재로 남기는 편이 편안합니다.',
     keywords: ['셔츠 드레스', '얇은 벨트', '미니멀 플랫'],
     score: '86%',
-    figure: 'dress',
+    photo: 'soft',
     tone: 'stone',
   },
   weekend: {
@@ -114,7 +114,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '넉넉한 상의를 고를 때는 손목이나 발목 중 한 곳을 가볍게 남겨요.',
     keywords: ['루즈 니트', '와이드 데님', '메리제인'],
     score: '84%',
-    figure: 'knit-wide',
+    photo: 'soft',
     tone: 'moss',
   },
   evening: {
@@ -128,7 +128,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '광택 소재는 한 지점만 쓰면 선명하지만 부담스럽지 않습니다.',
     keywords: ['블랙 탑', '새틴 스커트', '얇은 샌들'],
     score: '83%',
-    figure: 'black-satin',
+    photo: 'balance',
     tone: 'rose',
   },
   rain: {
@@ -142,7 +142,7 @@ export const looks: Record<LookId, Look> = {
     adjustment: '비가 오는 날에는 긴 밑단보다 발목 주변이 정리된 길이가 움직이기 좋습니다.',
     keywords: ['라이트 파카', '테크 팬츠', '방수 로퍼'],
     score: '80%',
-    figure: 'rain-parka',
+    photo: 'city',
     tone: 'sage',
   },
 }
