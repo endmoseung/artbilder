@@ -1,24 +1,22 @@
 # Artbilder
 
-Korean, body-profile-aware outfit decision service prototype. Artbilder helps users choose a silhouette and outfit formula from respectful body/profile attributes, situation, weather, and vibe.
+Final rebuild of Artbilder as two independent Korean styling product concepts.
 
-## Current Slice
+- `/mobile`: mobile-only 390x844 app. One screen, one style/profile decision, thumb-first CTA, full-body result, expandable rationale, and local profile/favorite persistence.
+- `/desktop`: desktop-only 1440x1000 workspace. Left condition/profile rail, central three-look runway comparison, active look selection, formula/rationale workspace, and local profile/favorite persistence.
+- `/`: minimal launcher linking to both concepts and explaining that they are separate products, not responsive variants.
 
-- React + TypeScript + Vite
-- Korean body-profile selector: height band, shoulder line, torso/leg proportion, fit preference
-- Respectful copy: profile data is used only for length, balance, and fit guidance, not body judgment
-- Rule-based ranking engine for top outfit plus 3 alternatives
-- Dynamic silhouette, top/bottom/outer/shoes formula, rationale, positive adjustment guidance, and searchable shopping keywords
-- Prominent public reference photos and source/search links
-- Profile and favorite look persisted in `localStorage`
-- Visible privacy note: body/profile data remains local to the browser
-- Free vs Pro boundary shown without payment, accounts, or a real API claim
+The implementation uses local SVG illustrated silhouettes derived from the concept files. It does not use remote photos, shopping APIs, accounts, payments, image search, closet upload, or real AI claims.
 
-## Product Boundaries
+## Source Contracts
 
-Artbilder does not call a real AI, image-search, closet, account, or payment API yet. The current implementation is a deterministic styling engine backed by curated reference photos and rules so the product behavior can be tested before adding external services.
-
-Free currently includes profile storage, today’s ranked recommendation, 3 alternative looks, positive fit guidance, and shopping keywords. Pro is a disabled preview for future closet upload, capsule planning, and saved-look comparison.
+- `ui-references/artbilder-rebuild-2026-07-11/REFERENCE-PACK.md`
+- `DESIGN-MOBILE.md`
+- `DESIGN-DESKTOP.md`
+- `DESIGN.md`
+- `concepts/mobile-a.html`, `concepts/mobile-b.html`, `concepts/mobile-c.html`
+- `concepts/desktop-a.html`, `concepts/desktop-b.html`, `concepts/desktop-c.html`
+- `concepts/renders/*.png`
 
 ## Run Locally
 
@@ -27,26 +25,17 @@ npm install
 npm run dev
 ```
 
-## Build
+Open `/mobile` and `/desktop` directly in Vite.
+
+## Build, Lint, QA
 
 ```bash
+npm run lint
 npm run build
+npm run qa:artbilder
 ```
 
-## Playwright QA
+`qa-artbilder.mjs` serves the production `dist` bundle locally, tests `/mobile` at `390x844` and `/desktop` at `1440x1000`, drives interactions, checks persistence after reload, verifies no console/page errors, checks horizontal overflow, verifies the desktop three-look stage, and captures:
 
-Build first, then run QA:
-
-```bash
-npm run build
-npm run qa:screenshot
-```
-
-`qa-artbilder.mjs` verifies desktop and mobile screenshots, horizontal overflow, console/page errors, profile interactions, favorite/profile persistence, 3 alternative look cards, and image loading. If `QA_URL` is not set, it loads the production `dist` bundle through a file URL, which is useful in sandboxes that cannot bind localhost.
-
-## Roadmap
-
-1. Add real image search only after API/provider selection.
-2. Add closet photo upload with explicit consent and local-first handling.
-3. Compare saved looks and seasonal capsule formulas.
-4. Add account/payment only after the Free/Pro contract is validated.
+- `.qa-artifacts/artbilder-mobile.png`
+- `.qa-artifacts/artbilder-desktop.png`

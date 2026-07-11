@@ -1,6 +1,8 @@
 node_modules
 dist
 _ui_backup/
+_service_archive/
+.rebuild-archive-stamp
 .env
 .env.*
 .DS_Store

@@ -1,0 +1,294 @@
+<!doctype html>
+<!--
+Provenance:
+- ui-references/artbilder-rebuild-2026-07-11/desktop/screens/29cm.png: oversized Korean commerce typography and image-led tiles.
+- ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-shopping.png: editorial shopping grid and generous top whitespace.
+- ui-references/artbilder-rebuild-2026-07-11/desktop/screens/hypebeast-fashion.png: lead story plus secondary image rhythm.
+- ui-references/artbilder-rebuild-2026-07-11/desktop/screens/another-mag.png: fashion editorial asymmetry, excluding the obstructive cookie modal.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artbilder Desktop Concept B</title>
+  <style>
+    :root {
+      --canvas: #fffdf8;
+      --ink: #0e0e0d;
+      --muted: #6e6a62;
+      --line: #dcd5cb;
+      --black: #030303;
+      --lemon: #d8da75;
+      --denim: #3f536e;
+      --clay: #a8664b;
+      --paper: #f3eee5;
+    }
+
+    * { box-sizing: border-box; }
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+    button { font: inherit; color: inherit; }
+
+    .page {
+      width: 1440px;
+      height: 1000px;
+      overflow: hidden;
+      padding: 34px 42px 40px;
+      background: var(--canvas);
+    }
+
+    .mast {
+      display: grid;
+      grid-template-columns: 190px 1fr 210px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    .brand {
+      font-size: 30px;
+      font-weight: 850;
+    }
+
+    .headline {
+      font-size: 56px;
+      line-height: .95;
+      font-weight: 860;
+      text-align: center;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .nav {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .nav span:first-child {
+      color: var(--clay);
+    }
+
+    .board {
+      height: 802px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr .82fr;
+      grid-template-rows: 430px 310px;
+      gap: 22px;
+      padding-top: 30px;
+    }
+
+    .story {
+      position: relative;
+      grid-row: 1 / span 2;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      padding: 30px;
+    }
+
+    .story h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: 48px;
+      line-height: 1.02;
+      font-weight: 860;
+      width: 370px;
+    }
+
+    .story p {
+      position: relative;
+      z-index: 2;
+      width: 310px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.58;
+    }
+
+    .story .model {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      width: 250px;
+      height: 575px;
+    }
+
+    .tile {
+      position: relative;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .tile.large {
+      background: var(--lemon);
+    }
+
+    .tile.blue {
+      background: var(--denim);
+      color: #fff;
+    }
+
+    .tile.clay {
+      background: #e8d3c5;
+    }
+
+    .tile .model {
+      position: absolute;
+      right: 30px;
+      bottom: 0;
+      width: 190px;
+      height: 370px;
+    }
+
+    .tile.large .model {
+      width: 230px;
+      height: 410px;
+      right: 20px;
+      bottom: 8px;
+    }
+
+    .tile-copy {
+      position: absolute;
+      left: 26px;
+      right: 24px;
+      bottom: 26px;
+      z-index: 2;
+    }
+
+    .tile-copy small {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 850;
+      color: currentColor;
+      opacity: .62;
+    }
+
+    .tile-copy h2 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 840;
+    }
+
+    .tile-copy p {
+      width: 230px;
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: currentColor;
+      opacity: .72;
+    }
+
+    .formula {
+      border-top: 2px solid var(--black);
+      background: #fff;
+      padding: 28px;
+    }
+
+    .formula h2 {
+      margin: 0 0 20px;
+      font-size: 30px;
+      line-height: 1.04;
+      font-weight: 830;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .formula-grid button {
+      min-height: 72px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 780;
+    }
+
+    .formula-grid button.active {
+      background: var(--black);
+      color: #fff;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #4c6d8f;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-label="Artbilder desktop concept B">
+    <header class="mast">
+      <div class="brand">ARTBILDER</div>
+      <div class="headline">Special-Order Silhouette</div>
+      <div class="meta">Seoul Summer Edit<br>profile-aware look direction</div>
+    </header>
+    <nav class="nav" aria-label="에디토리얼 탐색"><span>BEST LINE</span><span>OFFICE</span><span>WEEKEND</span><span>RAIN</span><span>EVENING</span><span>EDITOR NOTE</span></nav>
+
+    <section class="board">
+      <article class="story">
+        <h1>짧게 끊고 길게 잇는 하루</h1>
+        <p id="storyCopy">상체의 시작점을 높이고 하의는 바닥 가까이 떨어뜨려, 걷는 동안에도 선이 끊기지 않게 둡니다.</p>
+        <svg class="model" viewBox="0 0 250 575" role="img" aria-label="대표 전신 룩"><ellipse cx="125" cy="552" rx="76" ry="12" fill="rgba(0,0,0,.2)"/><path d="M108 60c1-33 39-35 45-6 4 21-6 44-23 44s-24-19-22-38z" fill="#c88d6e"/><path d="M91 101h80l17 145H72z" fill="#f7f1e7"/><path d="M70 245h120l42 210H28z" fill="#35485d"/><path d="M72 455h45l-10 73H78zM132 455h45l12 73h-34z" fill="#202326"/><path d="M74 529h47v14H67c-6 0-5-10 7-14zM151 529h50c11 4 12 14 6 14h-56z" fill="#030303"/><path d="M100 58c5-36 61-38 63 1-21-11-42-12-63-1z" fill="#201913"/></svg>
+      </article>
+      <article class="tile large">
+        <svg class="model" viewBox="0 0 230 410" role="img" aria-label="운동화와 와이드 팬츠 룩"><ellipse cx="115" cy="394" rx="66" ry="10" fill="rgba(0,0,0,.2)"/><path d="M99 42c0-27 31-29 36-4 4 17-4 36-18 36S98 58 99 42z" fill="#c99070"/><path d="M78 78h78l14 106H64z" fill="#4f6f91"/><path d="M62 183h110l26 142H37z" fill="#efe7d9"/><path d="M67 325h42l-8 52H74zM122 325h42l12 52h-31z" fill="#2b2b29"/><path d="M67 378h46v12H60c-6 0-5-9 7-12zM142 378h48c10 3 11 12 5 12h-53z" fill="#030303"/></svg>
+        <div class="tile-copy"><small>LOOK 02</small><h2>Footwear Balance</h2><p>신발 볼륨을 살려 하의 끝의 무게를 잡습니다.</p></div>
+      </article>
+      <article class="tile blue">
+        <div class="tile-copy"><small>SHOP WORDS</small><h2>넓은 밑단<br>낮은 대비</h2><p>와이드 팬츠, 오프 화이트, 스웨이드 스니커즈</p></div>
+      </article>
+      <article class="tile clay">
+        <svg class="model" viewBox="0 0 190 310" role="img" aria-label="롱 재킷 룩"><ellipse cx="95" cy="296" rx="52" ry="8" fill="rgba(0,0,0,.18)"/><path d="M82 36c1-23 27-25 31-4 3 15-4 31-16 31S81 50 82 36z" fill="#d0a082"/><path d="M65 67c18-15 46-15 61 0l26 151H39z" fill="#6d655f"/><path d="M75 80h39l6 117H69z" fill="#fff7ea"/><path d="M65 218h31l-5 58H68zM103 218h31l9 58h-23z" fill="#242321"/><path d="M65 276h34v10H59c-5 0-4-8 6-10zM119 276h35c8 3 9 10 4 10h-39z" fill="#030303"/></svg>
+        <div class="tile-copy"><small>LOOK 03</small><h2>긴 재킷선</h2><p>실내 냉방과 미팅에 맞춘 직선 레이어.</p></div>
+      </article>
+      <section class="formula" aria-label="실루엣 공식">
+        <h2>오늘의 공식</h2>
+        <div class="formula-grid">
+          <button class="active" type="button" data-copy="상체의 시작점을 높이고 하의는 바닥 가까이 떨어뜨려, 걷는 동안에도 선이 끊기지 않게 둡니다.">짧은 상의선</button>
+          <button type="button" data-copy="재킷은 길게, 이너는 가볍게 두어 어깨선과 골반선을 한 번에 연결합니다.">긴 재킷선</button>
+          <button type="button" data-copy="작은 광택 소재를 한 곳에만 써서 저녁 약속의 긴장감을 만듭니다.">작은 광택</button>
+          <button type="button" data-copy="신발과 가방의 무게를 낮게 분산해 오래 걸어도 균형이 무너지지 않게 합니다.">낮은 무게중심</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+    const storyCopy = document.getElementById("storyCopy");
+    document.querySelectorAll(".formula-grid button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".formula-grid button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        storyCopy.textContent = button.dataset.copy;
+      });
+    });
+  </script>
+</body>
+</html>

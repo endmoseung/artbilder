@@ -1,0 +1,318 @@
+<!doctype html>
+<!--
+Provenance:
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/warby-parker.png: one prompt, large tappable answers, visible step count.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/musinsa-snap.png: full-body outfit browsing and bottom thumb controls.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/29cm.png: Korean editorial commerce tone and bottom action emphasis.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artbilder Mobile Concept A</title>
+  <style>
+    :root {
+      --canvas: #f4efe7;
+      --paper: #fffdf8;
+      --ink: #151311;
+      --muted: #716960;
+      --line: #ddd3c7;
+      --charcoal: #1d1b19;
+      --clay: #a05b3d;
+      --sky: #d9e5ef;
+      --moss: #73805a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    .screen {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 38%),
+        var(--canvas);
+    }
+
+    .topbar {
+      height: 58px;
+      padding: 17px 18px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .brand {
+      font-size: 17px;
+      letter-spacing: .02em;
+    }
+
+    .step {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 66px;
+      height: 492px;
+      border: 1px solid rgba(21,19,17,.16);
+      background:
+        linear-gradient(160deg, rgba(217,229,239,.8) 0 45%, rgba(246,232,218,.9) 46% 100%);
+      overflow: hidden;
+    }
+
+    .runway-mark {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(21,19,17,.6);
+    }
+
+    .look-number {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      z-index: 2;
+      font: 42px Georgia, "Times New Roman", serif;
+      color: rgba(21,19,17,.28);
+    }
+
+    .model {
+      position: absolute;
+      width: 248px;
+      height: 430px;
+      left: 54px;
+      top: 48px;
+    }
+
+    .caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      z-index: 3;
+    }
+
+    .caption h1 {
+      margin: 0;
+      font-size: 31px;
+      line-height: 1.08;
+      font-weight: 760;
+    }
+
+    .caption p {
+      width: 114px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .decision {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 286px;
+      padding: 20px 18px 18px;
+      background: var(--paper);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      box-shadow: 0 -12px 34px rgba(59,45,33,.13);
+    }
+
+    .question {
+      margin: 0 0 16px;
+      font-size: 24px;
+      line-height: 1.18;
+      font-weight: 760;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .choice {
+      min-height: 50px;
+      border: 1px solid var(--line);
+      background: #fffaf2;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 740;
+    }
+
+    .choice span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .choice::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: .5;
+    }
+
+    .choice.active {
+      color: #fff;
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+
+    .choice.active span {
+      color: rgba(255,255,255,.72);
+    }
+
+    .choice.active::after {
+      background: var(--clay);
+      border-color: var(--clay);
+      opacity: 1;
+    }
+
+    .cta {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      height: 58px;
+      border: 0;
+      background: var(--clay);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .choice:focus-visible,
+    .cta:focus-visible {
+      outline: 3px solid #4c6d8f;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .choice,
+      .cta {
+        transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+      }
+
+      .choice:active,
+      .cta:active {
+        transform: translateY(1px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="Artbilder mobile concept A">
+    <header class="topbar">
+      <div class="brand">ARTBILDER</div>
+      <div class="step">01 / 03</div>
+    </header>
+
+    <section class="hero" aria-label="추천 전신 실루엣">
+      <div class="runway-mark">TODAY LINE</div>
+      <div class="look-number">01</div>
+      <svg class="model" viewBox="0 0 248 430" role="img" aria-label="블루 니트와 아이보리 스커트 전신 룩">
+        <defs>
+          <linearGradient id="skinA" x1="0" x2="1">
+            <stop offset="0" stop-color="#c98f70"/>
+            <stop offset="1" stop-color="#e7b693"/>
+          </linearGradient>
+          <linearGradient id="skirtA" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fffaf2"/>
+            <stop offset="1" stop-color="#d8d7c7"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="124" cy="406" rx="72" ry="12" fill="rgba(0,0,0,.18)"/>
+        <path d="M105 61c1-25 37-25 38 1 1 18-6 34-19 34s-20-16-19-35z" fill="url(#skinA)"/>
+        <path d="M91 96c18-13 49-13 66 0l17 114H74L91 96z" fill="#91aeca"/>
+        <path d="M76 121c-23 35-31 71-31 108 0 12 25 12 27 1 6-44 15-75 28-98z" fill="#91aeca"/>
+        <path d="M174 121c23 35 31 71 31 108 0 12-25 12-27 1-6-44-15-75-28-98z" fill="#91aeca"/>
+        <path d="M74 210h100l24 83c-44 22-102 22-148 0z" fill="url(#skirtA)"/>
+        <path d="M88 293h29l-8 94H86zM132 293h29l4 94h-23z" fill="#2f322b"/>
+        <path d="M80 387h39v11H75c-3 0-4-8 5-11zM137 387h39c8 3 8 11 4 11h-43z" fill="#151311"/>
+        <path d="M96 57c9-32 60-21 59 12-16-8-34-6-59-12z" fill="#29231d"/>
+        <path d="M87 106c30 16 54 16 77 0" fill="none" stroke="#f4efe7" stroke-width="7"/>
+      </svg>
+      <div class="caption">
+        <h1 id="lookTitle">가벼운 출근 실루엣</h1>
+        <p id="lookReason">짧은 상의선과 밝은 하의가 다리선을 길게 보여줘요.</p>
+      </div>
+    </section>
+
+    <section class="decision" aria-label="상황 선택">
+      <h2 class="question">오늘 어디에 가까운 날인가요?</h2>
+      <div class="choices">
+        <button class="choice active" type="button" data-title="가벼운 출근 실루엣" data-reason="짧은 상의선과 밝은 하의가 다리선을 길게 보여줘요.">
+          <span><strong>출근과 미팅</strong><span>단정하지만 딱딱하지 않게</span></span>
+        </button>
+        <button class="choice" type="button" data-title="주말 산책 실루엣" data-reason="낮은 채도의 니트와 넉넉한 팬츠가 편안한 볼륨을 만들어요.">
+          <span><strong>주말 산책</strong><span>편하고 사진에 남는 균형</span></span>
+        </button>
+        <button class="choice" type="button" data-title="저녁 약속 실루엣" data-reason="어두운 세로선과 작은 광택 소재가 긴장감 있는 인상을 줘요.">
+          <span><strong>저녁 약속</strong><span>선명한 선과 작은 포인트</span></span>
+        </button>
+      </div>
+      <button class="cta" type="button">이 실루엣으로 보기</button>
+    </section>
+  </main>
+
+  <script>
+    const title = document.getElementById("lookTitle");
+    const reason = document.getElementById("lookReason");
+    document.querySelectorAll(".choice").forEach((choice) => {
+      choice.addEventListener("click", () => {
+        document.querySelectorAll(".choice").forEach((item) => item.classList.remove("active"));
+        choice.classList.add("active");
+        title.textContent = choice.dataset.title;
+        reason.textContent = choice.dataset.reason;
+      });
+    });
+  </script>
+</body>
+</html>

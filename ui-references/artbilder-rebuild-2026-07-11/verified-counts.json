@@ -1,0 +1,157 @@
+{
+  "mobile": {
+    "verified_count": 15,
+    "files": [
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/29cm.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/aritzia.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/dailylook.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/everlane.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/farfetch.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/hypebeast-fashion.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/musinsa-snap.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/nike-women.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/prose.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/thirdlove.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-loewe-detail.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-runway.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-saint-laurent-detail.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-shopping.png",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/mobile/screens/warby-parker.png",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  "desktop": {
+    "verified_count": 14,
+    "files": [
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/29cm.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/another-mag.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/eql.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/everlane.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/hypebeast-fashion.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/musinsa-snap.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/nike-women.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/numero.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-fw-chloe.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-loewe.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-saint-laurent.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-shopping.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/vogue-ss-bottega.png",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "ui-references/artbilder-rebuild-2026-07-11/desktop/screens/wconcept.png",
+        "width": 1440,
+        "height": 1000
+      }
+    ]
+  }
+}

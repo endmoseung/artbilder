@@ -1,0 +1,278 @@
+<!doctype html>
+<!--
+Provenance:
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-loewe-detail.png: editorial masthead, article-like hierarchy, restrained tabs.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/vogue-shopping.png: fashion shopping editorial with a single large image.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/musinsa-snap.png: quick lower controls and real-fit browsing cadence.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artbilder Mobile Concept C</title>
+  <style>
+    :root {
+      --canvas: #faf9f6;
+      --ink: #0f0f0f;
+      --muted: #6d6b67;
+      --line: #dfdcd5;
+      --black: #030303;
+      --paper: #ffffff;
+      --gold: #9a7449;
+      --blue: #dfe7f1;
+      --rose: #ead7cf;
+    }
+
+    * { box-sizing: border-box; }
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+    button { font: inherit; color: inherit; }
+
+    .screen {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    .masthead {
+      height: 104px;
+      background: var(--black);
+      color: #fff;
+      text-align: center;
+      padding-top: 8px;
+      border-bottom: 1px solid #262626;
+    }
+
+    .masthead strong {
+      display: block;
+      font: 31px Georgia, "Times New Roman", serif;
+      line-height: .95;
+      font-weight: 700;
+    }
+
+    .masthead span {
+      display: block;
+      margin-top: 1px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tabs {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow: hidden;
+      padding: 0 24px;
+      color: #d7d7d7;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .tabs b {
+      color: #fff;
+    }
+
+    .title {
+      position: absolute;
+      top: 125px;
+      left: 24px;
+      right: 24px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .title p {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 29px;
+      line-height: 1.16;
+      font-weight: 760;
+    }
+
+    .look-stage {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 214px;
+      height: 438px;
+      background: linear-gradient(180deg, var(--blue), #f7f7f3);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .look-stage::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px 0;
+      height: 130px;
+      background: rgba(255,255,255,.45);
+      transform: skewY(-5deg);
+    }
+
+    .model {
+      position: absolute;
+      left: 74px;
+      top: 26px;
+      width: 194px;
+      height: 398px;
+      transition: opacity 160ms ease;
+    }
+
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 212px;
+      padding: 16px 20px 18px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -12px 34px rgba(0,0,0,.09);
+    }
+
+    .handle {
+      width: 42px;
+      height: 4px;
+      margin: 0 auto 12px;
+      background: var(--line);
+      border-radius: 999px;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .sheet h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.18;
+      font-weight: 780;
+    }
+
+    .score {
+      min-width: 54px;
+      text-align: right;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .formula {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.48;
+    }
+
+    .look-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .look-tab {
+      height: 46px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .look-tab.active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+
+    .look-tab:focus-visible {
+      outline: 3px solid #4c6d8f;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="Artbilder mobile concept C">
+    <header class="masthead">
+      <strong>ARTBILDER</strong>
+      <span>LOOK REPORT</span>
+      <nav class="tabs" aria-label="리포트 탭"><b>VERDICT</b><span>FORMULA</span><span>ITEMS</span></nav>
+    </header>
+
+    <section class="title">
+      <p id="meta">서울 29도, 많이 걷는 날</p>
+      <h1 id="headline">짧은 상의선과 넓은 하의의 균형</h1>
+    </section>
+
+    <section class="look-stage" aria-label="오늘의 전신 룩">
+      <svg class="model" viewBox="0 0 194 398" role="img" aria-label="크롭 셔츠와 와이드 팬츠 전신 룩">
+        <ellipse cx="97" cy="382" rx="58" ry="9" fill="rgba(0,0,0,.18)"/>
+        <path d="M83 43c0-25 29-26 32-4 3 16-3 34-17 34S82 58 83 43z" fill="#c7896b"/>
+        <path d="M70 75c17-12 42-13 58 0l10 80H61z" fill="#fff9ef"/>
+        <path d="M61 89c-19 30-28 66-30 101 1 11 21 12 24 2 7-39 15-69 25-92zM136 89c19 30 28 66 30 101-1 11-21 12-24 2-7-39-15-69-25-92z" fill="#fff9ef"/>
+        <path d="M58 153h84l30 126H28z" fill="#3d4c5e"/>
+        <path d="M58 276h34l-5 88H62zM101 276h34l8 88h-24z" fill="#26313b"/>
+        <path d="M57 364h35v10H51c-5 0-4-8 6-10zM114 364h36c9 3 10 10 5 10h-41z" fill="#0f0f0f"/>
+        <path d="M78 41c4-28 46-29 47 2-15-8-31-8-47-2z" fill="#2a211d"/>
+      </svg>
+    </section>
+
+    <section class="sheet" aria-label="추천 근거">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-top">
+        <h2 id="lookName">01 시티 워크</h2>
+        <div class="score" id="score">92%</div>
+      </div>
+      <p class="formula" id="formula">크롭 셔츠 + 와이드 팬츠 + 낮은 스니커즈. 상체는 짧게, 하의는 길게 이어서 활동적인 균형을 만들어요.</p>
+      <div class="look-tabs">
+        <button class="look-tab active" type="button" data-name="01 시티 워크" data-score="92%" data-meta="서울 29도, 많이 걷는 날" data-headline="짧은 상의선과 넓은 하의의 균형" data-formula="크롭 셔츠 + 와이드 팬츠 + 낮은 스니커즈. 상체는 짧게, 하의는 길게 이어서 활동적인 균형을 만들어요.">01</button>
+        <button class="look-tab" type="button" data-name="02 오피스 라인" data-score="88%" data-meta="실내 냉방, 미팅 있는 날" data-headline="긴 재킷과 직선 팬츠의 단정함" data-formula="긴 재킷 + 탱크톱 + 스트레이트 팬츠. 어깨선은 또렷하게, 발목은 가볍게 남겨요.">02</button>
+        <button class="look-tab" type="button" data-name="03 저녁 약속" data-score="84%" data-meta="해진 뒤 이동, 작은 포인트" data-headline="어두운 세로선과 작은 광택" data-formula="블랙 슬리브리스 + 새틴 스커트 + 얇은 샌들. 세로 흐름을 길게 두고 광택은 작게 써요.">03</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const fields = {
+      name: document.getElementById("lookName"),
+      score: document.getElementById("score"),
+      meta: document.getElementById("meta"),
+      headline: document.getElementById("headline"),
+      formula: document.getElementById("formula")
+    };
+    document.querySelectorAll(".look-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".look-tab").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        fields.name.textContent = tab.dataset.name;
+        fields.score.textContent = tab.dataset.score;
+        fields.meta.textContent = tab.dataset.meta;
+        fields.headline.textContent = tab.dataset.headline;
+        fields.formula.textContent = tab.dataset.formula;
+      });
+    });
+  </script>
+</body>
+</html>

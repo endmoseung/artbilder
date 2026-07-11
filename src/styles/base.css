@@ -1,0 +1,99 @@
+:root {
+  --focus: #4c6d8f;
+  color: #151311;
+  background: #f4efe7;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  letter-spacing: 0;
+  word-break: keep-all;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.look-figure {
+  display: block;
+  overflow: visible;
+}
+
+.figure-shadow {
+  fill: rgba(0, 0, 0, .2);
+}
+
+.figure-skin {
+  fill: #c99070;
+}
+
+.figure-hair,
+.figure-black {
+  fill: #050505;
+}
+
+.figure-cream {
+  fill: #fff7ea;
+}
+
+.figure-blue {
+  fill: #3f5870;
+}
+
+.figure-coat {
+  fill: #6f665b;
+}
+
+.figure-dark {
+  fill: #242424;
+}
+
+.figure-moss {
+  fill: #7b8965;
+}
+
+.figure-wine {
+  fill: #7f3835;
+}
+
+.figure-sage {
+  fill: #cfd6c6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  }
+
+  button:active,
+  a:active {
+    transform: translateY(1px);
+  }
+}

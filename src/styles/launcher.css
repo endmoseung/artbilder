@@ -1,0 +1,56 @@
+.launcher-route {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f5f0e8;
+  color: #111;
+}
+
+.launcher-panel {
+  width: min(760px, 100%);
+  border-top: 2px solid #050505;
+  border-bottom: 1px solid #d8d0c6;
+  padding: 42px 0;
+}
+
+.launcher-panel > p:first-child {
+  margin: 0 0 16px;
+  color: #7f1d1d;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.launcher-panel h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.04;
+}
+
+.launcher-panel h1 + p {
+  width: min(620px, 100%);
+  margin: 18px 0 30px;
+  color: #716b63;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.launcher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.launcher-actions a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #050505;
+  padding: 0 18px;
+  font-weight: 800;
+}
+
+.launcher-actions a:first-child {
+  color: #fff;
+  background: #050505;
+}

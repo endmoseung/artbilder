@@ -1,0 +1,156 @@
+{
+  "mobile": {
+    "verified_selected_count": 12,
+    "files": [
+      {
+        "file": "mobile/screens/dailylook.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 184921
+      },
+      {
+        "file": "mobile/screens/warby-parker.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 40022
+      },
+      {
+        "file": "mobile/screens/thirdlove.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 47997
+      },
+      {
+        "file": "mobile/screens/musinsa-snap.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 261880
+      },
+      {
+        "file": "mobile/screens/vogue-runway.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 135393
+      },
+      {
+        "file": "mobile/screens/aritzia.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 33461
+      },
+      {
+        "file": "mobile/screens/vogue-loewe-detail.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 63191
+      },
+      {
+        "file": "mobile/screens/vogue-saint-laurent-detail.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 66957
+      },
+      {
+        "file": "mobile/screens/vogue-shopping.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 250921
+      },
+      {
+        "file": "mobile/screens/vogue-miu-miu.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 64777
+      },
+      {
+        "file": "mobile/screens/vogue-chloe.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 59780
+      },
+      {
+        "file": "mobile/screens/hypebeast-fashion.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 209705
+      }
+    ]
+  },
+  "desktop": {
+    "verified_selected_count": 12,
+    "files": [
+      {
+        "file": "desktop/screens/vogue-saint-laurent.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 593491
+      },
+      {
+        "file": "desktop/screens/vogue-loewe.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 702030
+      },
+      {
+        "file": "desktop/screens/another-mag.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 240710
+      },
+      {
+        "file": "desktop/screens/numero.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 527604
+      },
+      {
+        "file": "desktop/screens/eql.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 1425116
+      },
+      {
+        "file": "desktop/screens/musinsa-snap.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 504262
+      },
+      {
+        "file": "desktop/screens/wconcept.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 1100777
+      },
+      {
+        "file": "desktop/screens/vogue-fw-chloe.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 573262
+      },
+      {
+        "file": "desktop/screens/vogue-ss-bottega.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 589040
+      },
+      {
+        "file": "desktop/screens/vogue-shopping.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 640629
+      },
+      {
+        "file": "desktop/screens/vogue-miu-miu.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 756443
+      },
+      {
+        "file": "desktop/screens/hypebeast-fashion.png",
+        "width": 1440,
+        "height": 1000,
+        "bytes": 1235937
+      }
+    ]
+  }
+}

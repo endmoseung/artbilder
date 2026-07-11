@@ -1,0 +1,31 @@
+{
+  "policy": "Only manually reviewed, readable external-page captures count. Popup-obscured, blank, and error captures are excluded even if technically valid PNG files.",
+  "mobile": [
+    "mobile/screens/dailylook.png",
+    "mobile/screens/warby-parker.png",
+    "mobile/screens/thirdlove.png",
+    "mobile/screens/musinsa-snap.png",
+    "mobile/screens/vogue-runway.png",
+    "mobile/screens/aritzia.png",
+    "mobile/screens/vogue-loewe-detail.png",
+    "mobile/screens/vogue-saint-laurent-detail.png",
+    "mobile/screens/vogue-shopping.png",
+    "mobile/screens/vogue-miu-miu.png",
+    "mobile/screens/vogue-chloe.png",
+    "mobile/screens/hypebeast-fashion.png"
+  ],
+  "desktop": [
+    "desktop/screens/vogue-saint-laurent.png",
+    "desktop/screens/vogue-loewe.png",
+    "desktop/screens/another-mag.png",
+    "desktop/screens/numero.png",
+    "desktop/screens/eql.png",
+    "desktop/screens/musinsa-snap.png",
+    "desktop/screens/wconcept.png",
+    "desktop/screens/vogue-fw-chloe.png",
+    "desktop/screens/vogue-ss-bottega.png",
+    "desktop/screens/vogue-shopping.png",
+    "desktop/screens/vogue-miu-miu.png",
+    "desktop/screens/hypebeast-fashion.png"
+  ]
+}

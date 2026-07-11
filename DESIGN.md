@@ -1,170 +1,107 @@
----
-version: beta
-name: Artbilder Korean Profile Styling
-description: Premium Korean outfit decision product system for respectful body-profile-aware styling.
-colors:
-  canvas: "#FCFCFC"
-  surface: "#FFFFFF"
-  surfaceMuted: "#F7F7F5"
-  surfaceInset: "#EFEFED"
-  inkPrimary: "#171717"
-  inkSecondary: "#4D4D4D"
-  inkTertiary: "#737373"
-  borderSubtle: "#E8E8E6"
-  borderStrong: "#D9D9D6"
-  accent: "#E60023"
-  accentSoft: "#FFF1F3"
-  accentText: "#FFFFFF"
-  focus: "#0072F5"
-  dark: "#08090A"
-  darkRaised: "#111317"
-  darkMuted: "#8A8F98"
-  darkText: "#F7F8F8"
-typography:
-  display:
-    fontFamily: Pretendard Variable
-    fontSize: 62px
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: "0"
-  h1-mobile:
-    fontFamily: Pretendard Variable
-    fontSize: 38px
-    fontWeight: 650
-    lineHeight: 1.12
-    letterSpacing: "0"
-  h2:
-    fontFamily: Pretendard Variable
-    fontSize: 34px
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: "0"
-  body-lg:
-    fontFamily: Pretendard Variable
-    fontSize: 18px
-    fontWeight: 400
-    lineHeight: 1.72
-    letterSpacing: "0"
-  body:
-    fontFamily: Pretendard Variable
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.65
-    letterSpacing: "0"
-  label:
-    fontFamily: Geist Mono
-    fontSize: 12px
-    fontWeight: 550
-    lineHeight: 1.2
-    letterSpacing: "0"
-rounded:
-  xs: 6px
-  sm: 8px
-  md: 12px
-  lg: 18px
-  xl: 28px
-  full: 9999px
-spacing:
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  xxl: 64px
-components:
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.accentText}"
-    typography: "{typography.body}"
-    rounded: "{rounded.full}"
-    padding: 0 17px
-  choice-button:
-    backgroundColor: "{colors.surface}"
-    activeBackgroundColor: "{colors.inkPrimary}"
-    rounded: "{rounded.md}"
-    minHeight: 72px
-  verdict-card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
-    imageFirst: true
-  dark-console:
-    backgroundColor: "{colors.dark}"
-    textColor: "{colors.darkText}"
-    rounded: "{rounded.xl}"
----
+# Artbilder Final Rebuild Design Contract
 
-## Product Contract
+Artbilder now ships two independent product concepts:
 
-Artbilder is a premium Korean outfit decision service that turns profile variables into styling formulas. The current product must clearly state that it is **rule-based** and does not call a real AI, shopping, account, payment, closet, or image-search API.
+- `/mobile`: a 390x844 thumb-first style decision app based primarily on `concepts/mobile-a.html`, with the editorial confidence and result-state hierarchy of `concepts/mobile-c.html`.
+- `/desktop`: a 1440x1000 runway comparison workspace based on `concepts/desktop-a.html`.
 
-The required functional slice:
-- Select body/profile attributes: height band, shoulder line, torso/leg proportion, and fit preference.
-- Use respectful, neutral Korean language. Body data is never framed as a flaw, correction, or score.
-- Select situation, weather, and vibe.
-- Return a ranked top look plus exactly 3 alternative look cards.
-- Show recommended silhouette, top/bottom/outer/shoes formula, rationale for the selected proportion, positive adjustment guidance, and searchable shopping keywords.
-- Persist profile and favorite look in browser `localStorage`.
-- Show a visible privacy note that profile data remains local.
-- Show a realistic Free vs Pro boundary without payment.
-- Keep reference photos prominent and source-linked.
+The root `/` route is only a minimal comparison launcher. It must not grow into a marketing page or reuse either product layout.
 
-## Visual Direction
+## 0. Source Inputs
 
-Preserve the existing Vercel/Linear/Pinterest reference lock:
-- **Vercel:** semantic token discipline, quiet surface system, shadow-as-border.
-- **Linear:** dark command console for active decisions.
-- **Pinterest:** image-first outfit discovery and prominent reference photos.
+- `ui-references/artbilder-rebuild-2026-07-11/REFERENCE-PACK.md`
+- `DESIGN-MOBILE.md`
+- `DESIGN-DESKTOP.md`
+- `concepts/mobile-a.html`, `concepts/mobile-b.html`, `concepts/mobile-c.html`
+- `concepts/desktop-a.html`, `concepts/desktop-b.html`, `concepts/desktop-c.html`
+- `concepts/renders/*.png`
 
-The product should feel like a paid styling console layered over a premium lookbook. It should not look like a generic card grid, a fashion magazine collage, or a payment SaaS landing page.
+The old Vercel/Linear/Pinterest production direction is rejected for this rebuild.
 
-## Language And Safety
+## 1. Product Intent
 
-- Korean copy must avoid body-shaming. Use terms such as `키 범위`, `어깨선`, `상체와 다리 비율`, `선호 핏`, `조정하면 좋은 포인트`.
-- Avoid words that imply defect or correction. Preferred framing: balance, length, line, structure, spacing, comfort.
-- Explain that the profile is used only for garment length, volume, and silhouette decisions.
-- Privacy note is part of the UI, not footer-only fine print.
+Artbilder is a respectful Korean styling product. It helps the user choose a full-body silhouette formula for today.
 
-## Layout
+Required language:
 
-- Above the fold must show: product promise, privacy/local note, dominant reference photo, and current match score.
-- Body-profile onboarding appears before context controls.
-- Result area is image-first: the main reference photo and formula must share the same viewport band.
-- Alternatives are capped at 3 to preserve decision confidence.
-- Desktop max width remains 1180–1200px. Mobile must have no horizontal overflow at 390px and 375px.
+- Use `선`, `길이`, `볼륨`, `균형`, `강조`, `무드`, `상황`.
+- Do not use body-shaming or correction language such as `단점`, `교정`, `커버`, `문제`, `체형 점수`, `살`.
+- State that profile data stays local in the browser.
+- Do not claim real AI, API, shopping, account, payment, closet, or image-search functionality.
 
-## Components
+## 2. Route Contracts
 
-- **Profile Selector:** four typed groups with large press targets and active states.
-- **Decision Console:** dark Linear-like surface for situation/weather/vibe controls.
-- **Verdict Card:** dominant image, ranked title, silhouette, formula, rationale, positive adjustment, keywords, favorite button.
-- **Alternative Look Cards:** three reference cards with image, match score, subtitle, and keywords.
-- **Privacy Note:** visible near the hero and tied to localStorage behavior.
-- **Free/Pro Boundary:** Free active, Pro preview disabled; no checkout or real payment path.
+### `/mobile`
 
-## Elevation And Depth
+- One screen, one decision.
+- Lower thumb-zone controls and fixed CTA.
+- Full-body illustrated look plate dominates the screen.
+- Result screen shows one primary look, expandable rationale, formula, keywords, and favorite action.
+- Profile choices and favorite persist in `localStorage`.
 
-- Default card shadow: `0 0 0 1px rgba(0,0,0,.08), 0 2px 2px rgba(0,0,0,.04), 0 8px 24px -18px rgba(0,0,0,.18)`.
-- Dark preview panels use subtle white borders and deep shadow.
-- Avoid decorative blobs, generic glow, heavy brown shadows, and fake paper texture.
+### `/desktop`
 
-## Responsive And CJK Rules
+- Left profile/condition rail.
+- Central stage shows exactly three full-body looks simultaneously.
+- Active look selection updates the right formula/rationale workspace.
+- A lower formula band explains line, volume, and context.
+- Profile choices, active look, and favorite persist in `localStorage`.
 
-- Letter spacing is `0` for Korean readability.
-- Do not scale font size continuously with viewport width; use breakpoint-specific sizes.
-- Use `word-break: keep-all` with controlled widths so Korean phrases do not split awkwardly.
-- Text inside buttons, cards, and code blocks must wrap without causing horizontal overflow.
+## 3. Visual Tokens
 
-## QA Contract
+### Shared
 
-Playwright QA must verify:
-- desktop and mobile screenshots are generated;
-- no console or page errors;
-- no horizontal overflow;
-- profile controls update the recommendation;
-- localStorage persists body profile and favorite look after reload;
-- exactly 3 alternative look cards render;
-- reference images load with non-zero natural dimensions.
+- Focus: `#4c6d8f`
+- Primary ink: `#111`
+- Korean font stack: `Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, system sans.
+- Letter spacing: `0`
+- CJK wrapping: `word-break: keep-all`
 
-Known accepted debt:
-- Reference photos are public remote URLs. A future asset pipeline should add local fallbacks or provider-hosted optimized images.
-- Lighthouse and React render tooling are not added yet because this repo currently has a no-new-dependency constraint.
+### Mobile
+
+- Canvas: `#f4efe7`
+- Paper: `#fffdf8`
+- Ink: `#151311`
+- Muted: `#716960`
+- Line: `#ddd3c7`
+- Charcoal: `#1d1b19`
+- Clay CTA/accent: `#a05b3d`
+- Blue look field: `#d9e5ef`
+- Result paper: `#faf9f6`
+
+### Desktop
+
+- Canvas: `#f5f0e8`
+- Paper: `#fffdf8`
+- Rail paper: `#f9f5ee`
+- Ink: `#111`
+- Muted: `#716b63`
+- Line: `#d8d0c6`
+- Editorial black: `#050505`
+- Oxblood selection: `#7f1d1d`
+- Runway sky: `#d5dfeb`
+- Runway sand: `#ece2d5`
+- Runway stone: `#dfded4`
+
+## 4. Components
+
+- `LookFigure`: shared local SVG illustration system only. It is allowed to be shared because both concepts require consistent editorial silhouettes; it must not carry layout.
+- `MobileExperience`: standalone mobile component tree.
+- `DesktopExperience`: standalone desktop component tree.
+- `Launcher`: standalone comparison launcher.
+
+Do not use remote photos, stock imagery, or mixed visual systems. Full-body looks are local SVG illustrations derived from the concept files.
+
+## 5. QA Contract
+
+`npm run qa:artbilder` must:
+
+- Serve the production `dist` bundle locally with route fallback.
+- Test `/mobile` at 390x844.
+- Test `/desktop` at 1440x1000.
+- Drive interactions on both routes.
+- Verify profile/favorite persistence after reload.
+- Verify no console/page errors.
+- Verify no horizontal overflow.
+- Verify desktop shows exactly three simultaneous runway looks.
+- Capture `.qa-artifacts/artbilder-mobile.png` and `.qa-artifacts/artbilder-desktop.png`.

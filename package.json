@@ -8,6 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "concepts:render": "node concepts/render-concepts.mjs",
+    "references:capture": "node capture-references.mjs",
+    "qa": "node qa-artbilder.mjs",
+    "qa:artbilder": "node qa-artbilder.mjs",
     "qa:screenshot": "node qa-artbilder.mjs"
   },
   "dependencies": {

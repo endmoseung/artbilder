@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+Provenance:
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/thirdlove.png: step progress, single question, calm form rhythm.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/prose.png: warm consultation surface and strong begin/resume action hierarchy.
+- ui-references/artbilder-rebuild-2026-07-11/mobile/screens/dailylook.png: styling service onboarding with image-led value context.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artbilder Mobile Concept B</title>
+  <style>
+    :root {
+      --canvas: #ebe0d2;
+      --paper: #f9f2e9;
+      --ink: #231f1b;
+      --muted: #73675d;
+      --line: #d5c8bb;
+      --dark: #2a2522;
+      --red: #b34f43;
+      --olive: #747b58;
+      --cream: #fff8ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    button { font: inherit; color: inherit; }
+
+    .screen {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 58%, #f8efe2 0 26%, var(--canvas) 70%);
+    }
+
+    .promo {
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .nav {
+      height: 58px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(249,242,233,.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav strong {
+      font: 25px Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    .nav button {
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .progress {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      top: 116px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .progress i {
+      height: 4px;
+      background: rgba(255,255,255,.65);
+      border-radius: 999px;
+    }
+
+    .progress i:first-child {
+      background: var(--red);
+    }
+
+    .copy {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 150px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .copy small {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .copy h1 {
+      margin: 0;
+      font: 34px Georgia, "Times New Roman", serif;
+      line-height: 1.08;
+      font-weight: 500;
+    }
+
+    .copy p {
+      width: 260px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .figure-wrap {
+      position: absolute;
+      left: 46px;
+      right: 46px;
+      top: 306px;
+      height: 316px;
+      border-bottom: 1px solid rgba(35,31,27,.18);
+    }
+
+    .figure {
+      position: absolute;
+      left: 54px;
+      top: 0;
+      width: 190px;
+      height: 314px;
+    }
+
+    .answer-panel {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 18px;
+      padding: 16px 14px 14px;
+      background: rgba(255,248,238,.88);
+      border: 1px solid rgba(35,31,27,.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .option {
+      min-height: 60px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      cursor: pointer;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 740;
+    }
+
+    .option.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .result {
+      min-height: 39px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .next {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .option:focus-visible,
+    .next:focus-visible,
+    .nav button:focus-visible {
+      outline: 3px solid #4c6d8f;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .option,
+      .next {
+        transition: transform 140ms ease, background-color 140ms ease;
+      }
+      .option:active,
+      .next:active { transform: translateY(1px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="Artbilder mobile concept B">
+    <div class="promo">오늘의 실루엣 상담</div>
+    <header class="nav">
+      <strong>artbilder</strong>
+      <button type="button">저장 후 닫기</button>
+    </header>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <section class="copy">
+      <small>Question 1 of 5</small>
+      <h1>오늘 원하는 인상은?</h1>
+      <p id="microcopy">한 가지 무드를 고르면 전신 비율에 맞춰 선과 볼륨을 먼저 잡아요.</p>
+    </section>
+
+    <section class="figure-wrap" aria-label="전신 착장 미리보기">
+      <svg class="figure" viewBox="0 0 190 314" role="img" aria-label="롱 재킷과 스트레이트 팬츠 전신 룩">
+        <ellipse cx="95" cy="302" rx="55" ry="8" fill="rgba(0,0,0,.18)"/>
+        <path d="M83 33c0-24 24-27 29-7 4 16-2 33-15 35S80 50 83 33z" fill="#d3a184"/>
+        <path d="M74 60c18-14 46-14 62 0l21 130H54z" fill="#6e574a"/>
+        <path d="M66 66c-19 29-30 67-33 102 0 11 20 14 23 3 8-38 18-72 29-95zM135 66c18 29 29 67 32 102 0 11-20 14-23 3-8-38-18-72-29-95z" fill="#6e574a"/>
+        <path d="M67 92h63l15 90H55z" fill="#ece5d8"/>
+        <path d="M64 181h32l-5 103H68zM101 181h32l7 103h-23z" fill="#242424"/>
+        <path d="M64 284h32v10H57c-4 0-3-7 7-10zM113 284h32c8 2 9 10 5 10h-37z" fill="#121110"/>
+        <path d="M78 32c2-29 49-33 48 6-16-10-32-11-48-6z" fill="#2b211b"/>
+        <path d="M73 63c14 13 46 16 62 0" fill="none" stroke="#efe6d8" stroke-width="6"/>
+      </svg>
+    </section>
+
+    <section class="answer-panel" aria-label="인상 선택">
+      <p class="label">MOOD</p>
+      <div class="segmented">
+        <button class="option active" type="button" data-copy="부드러운 직선과 낮은 대비로 차분한 균형을 만들어요.">차분한 선</button>
+        <button class="option" type="button" data-copy="어깨와 신발에 힘을 주어 더 선명한 첫인상을 만들어요.">선명한 구조</button>
+        <button class="option" type="button" data-copy="밝은 상의와 가벼운 하의로 움직임이 많은 하루에 맞춰요.">가벼운 볼륨</button>
+      </div>
+      <p class="result" id="result">부드러운 직선과 낮은 대비로 차분한 균형을 만들어요.</p>
+      <button class="next" type="button">다음 질문</button>
+    </section>
+  </main>
+
+  <script>
+    const result = document.getElementById("result");
+    document.querySelectorAll(".option").forEach((option) => {
+      option.addEventListener("click", () => {
+        document.querySelectorAll(".option").forEach((item) => item.classList.remove("active"));
+        option.classList.add("active");
+        result.textContent = option.dataset.copy;
+      });
+    });
+  </script>
+</body>
+</html>
