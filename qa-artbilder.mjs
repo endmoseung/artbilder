@@ -12,6 +12,7 @@ function contentType(filePath) {
   if (extension === '.html') return 'text/html; charset=utf-8'
   if (extension === '.js') return 'text/javascript; charset=utf-8'
   if (extension === '.css') return 'text/css; charset=utf-8'
+  if (extension === '.woff2') return 'font/woff2'
   if (extension === '.svg') return 'image/svg+xml'
   if (extension === '.png') return 'image/png'
   if (extension === '.jpg' || extension === '.jpeg') return 'image/jpeg'
@@ -22,7 +23,8 @@ function serveDist() {
   const server = createServer((request, response) => {
     const requestUrl = new URL(request.url ?? '/', 'http://127.0.0.1')
     const pathname = decodeURIComponent(requestUrl.pathname)
-    const assetPath = pathname.startsWith('/assets/') || pathname.startsWith('/models/') ? resolve(distRoot, `.${pathname}`) : resolve(distRoot, 'index.html')
+    const isStaticAsset = ['/assets/', '/fonts/', '/models/'].some((prefix) => pathname.startsWith(prefix))
+    const assetPath = isStaticAsset ? resolve(distRoot, `.${pathname}`) : resolve(distRoot, 'index.html')
 
     if (!assetPath.startsWith(distRoot) || !existsSync(assetPath) || !statSync(assetPath).isFile()) {
       response.writeHead(404)
@@ -182,7 +184,7 @@ async function testMobile(browser, baseUrl) {
   if (persistedSituation !== 'true' || persistedSilhouette !== 'true' || persistedCondition !== 'true') {
     throw new Error(`Mobile profile did not persist after reload: ${JSON.stringify({ persistedCondition, persistedSilhouette, persistedSituation })}`)
   }
-  if (favoriteLabel !== '즐겨찾기 저장됨') throw new Error(`Mobile favorite did not persist after reload: ${favoriteLabel}`)
+  if (favoriteLabel !== '✓ 즐겨찾기에 저장됨') throw new Error(`Mobile favorite did not persist after reload: ${favoriteLabel}`)
   if (messages.length > 0) throw new Error(`Mobile console/page errors detected: ${JSON.stringify(messages)}`)
 
   return { metrics, persistedCondition, persistedSilhouette, persistedSituation, storedAfterClick }
@@ -233,7 +235,7 @@ async function testDesktop(browser, baseUrl) {
   if (activeLookPressed !== 'true' || heightPressed !== 'true') {
     throw new Error(`Desktop profile/look did not persist after reload: ${JSON.stringify({ activeLookPressed, heightPressed })}`)
   }
-  if (favoriteLabel !== '즐겨찾기 저장됨') throw new Error(`Desktop favorite did not persist after reload: ${favoriteLabel}`)
+  if (favoriteLabel !== '✓ 즐겨찾기에 저장됨') throw new Error(`Desktop favorite did not persist after reload: ${favoriteLabel}`)
   if (messages.length > 0) throw new Error(`Desktop console/page errors detected: ${JSON.stringify(messages)}`)
 
   return { activeLookPressed, heightPressed, metrics, runwayCount, storedAfterClick }

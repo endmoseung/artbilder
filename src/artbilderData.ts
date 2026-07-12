@@ -73,7 +73,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['크롭 셔츠', '핀턱 팬츠', '낮은 스니커즈'],
     score: '92%',
     photo: 'city',
-    tone: 'sky',
+    matte: 'plain',
   },
   office: {
     id: 'office',
@@ -87,7 +87,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['롱 재킷', '탱크톱', '스트레이트 팬츠'],
     score: '88%',
     photo: 'balance',
-    tone: 'sand',
+    matte: 'plain',
   },
   dress: {
     id: 'dress',
@@ -101,7 +101,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['셔츠 드레스', '얇은 벨트', '미니멀 플랫'],
     score: '86%',
     photo: 'soft',
-    tone: 'stone',
+    matte: 'plain',
   },
   weekend: {
     id: 'weekend',
@@ -115,7 +115,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['루즈 니트', '와이드 데님', '메리제인'],
     score: '84%',
     photo: 'soft',
-    tone: 'moss',
+    matte: 'soft',
   },
   evening: {
     id: 'evening',
@@ -129,7 +129,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['블랙 탑', '새틴 스커트', '얇은 샌들'],
     score: '83%',
     photo: 'balance',
-    tone: 'rose',
+    matte: 'accent',
   },
   rain: {
     id: 'rain',
@@ -143,7 +143,7 @@ export const looks: Record<LookId, Look> = {
     keywords: ['라이트 파카', '테크 팬츠', '방수 로퍼'],
     score: '80%',
     photo: 'city',
-    tone: 'sage',
+    matte: 'soft',
   },
 }
 

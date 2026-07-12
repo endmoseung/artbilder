@@ -5,49 +5,45 @@ import { cn } from '../../lib/utils'
 
 const buttonVariants = cva(
   [
-    'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap border font-[780] tracking-[0] outline-none',
+    'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap border font-[var(--type-label-weight)] tracking-[0] outline-none',
     'transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-150 ease-out',
-    'focus-visible:ring-2 focus-visible:ring-[var(--ab-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ab-focus-offset)]',
+    'focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas-0)]',
     'active:translate-y-px disabled:pointer-events-none disabled:opacity-45 disabled:saturate-75',
   ],
   {
     variants: {
       variant: {
-        primaryInk:
-          'border-[var(--ab-button-primary-border)] bg-[var(--ab-button-primary)] text-[var(--ab-button-primary-fg)] shadow-[var(--ab-shadow-button-dark)] hover:bg-[var(--ab-button-primary-hover)] hover:shadow-[var(--ab-shadow-button-dark-hover)] active:bg-[var(--ab-button-primary-active)] active:shadow-[var(--ab-shadow-button-dark-active)]',
-        softEditorial:
-          'border-[var(--ab-button-soft-border)] bg-[var(--ab-button-soft)] text-[var(--ab-ink)] shadow-[var(--ab-shadow-button-soft)] hover:border-[var(--ab-button-soft-hover-border)] hover:bg-[var(--ab-button-soft-hover)] active:bg-[var(--ab-button-soft-active)]',
-        outlineFilter:
-          'border-[var(--ab-line)] bg-transparent text-[var(--ab-muted)] shadow-[var(--ab-shadow-button-hairline)] hover:border-[var(--ab-ink)] hover:bg-[var(--ab-button-filter-hover)] hover:text-[var(--ab-ink)] active:bg-[var(--ab-button-filter-active)]',
+        primary:
+          'border-[var(--color-ink-900)] bg-[var(--color-ink-900)] text-[var(--color-ink-0)] shadow-none hover:bg-[var(--color-ink-800)] active:bg-[var(--color-ink-900)]',
+        secondary:
+          'border-[var(--color-canvas-4)] bg-[var(--color-canvas-2)] text-[var(--color-ink-900)] shadow-none hover:border-[var(--color-ink-900)] hover:bg-[var(--color-canvas-3)] active:bg-[var(--color-canvas-4)]',
+        outline:
+          'border-[var(--color-canvas-3)] bg-transparent text-[var(--color-ink-600)] shadow-none hover:border-[var(--color-ink-900)] hover:bg-[var(--color-canvas-0)] hover:text-[var(--color-ink-900)] active:bg-[var(--color-canvas-2)]',
         ghost:
-          'border-transparent bg-transparent text-[var(--ab-muted)] hover:bg-[var(--ab-button-ghost-hover)] hover:text-[var(--ab-ink)] active:bg-[var(--ab-button-ghost-active)]',
-        icon:
-          'border-transparent bg-transparent text-[var(--ab-ink)] hover:bg-[var(--ab-button-ghost-hover)] active:bg-[var(--ab-button-ghost-active)]',
+          'border-transparent bg-transparent text-[var(--color-ink-600)] shadow-none hover:bg-[var(--color-canvas-2)] hover:text-[var(--color-ink-900)] active:bg-[var(--color-canvas-3)]',
         choice:
-          'border-[var(--ab-line)] bg-[var(--ab-button-choice)] text-[var(--ab-ink)] shadow-[var(--ab-shadow-button-soft)] hover:border-[var(--ab-choice-hover-border)] hover:bg-[var(--ab-button-choice-hover)] active:bg-[var(--ab-button-choice-active)] [&_[data-button-indicator]]:border-current [&_[data-button-secondary]]:text-[var(--ab-button-choice-secondary-fg)]',
-        selectedChoice:
-          'border-[var(--ab-button-selected-border)] bg-[var(--ab-button-selected)] text-[var(--ab-button-selected-fg)] shadow-[var(--ab-shadow-button-selected)] hover:bg-[var(--ab-button-selected-hover)] active:bg-[var(--ab-button-selected-active)] [&_[data-button-indicator]]:border-[var(--ab-button-selected-indicator)] [&_[data-button-indicator]]:bg-[var(--ab-button-selected-indicator)] [&_[data-button-secondary]]:text-[var(--ab-button-selected-secondary-fg)]',
-        runwayCard:
-          'border-[var(--ab-line)] bg-transparent text-[var(--ab-ink)] hover:border-[var(--ab-button-runway-hover-border)] hover:shadow-[var(--ab-shadow-runway-hover)] active:shadow-[var(--ab-shadow-runway-active)]',
-        selectedRunwayCard:
-          'border-[var(--ab-button-runway-selected)] bg-transparent text-[var(--ab-ink)] shadow-[var(--ab-shadow-runway-selected)] hover:border-[var(--ab-button-runway-selected)] active:shadow-[var(--ab-shadow-runway-active)]',
+          'border-[var(--color-canvas-3)] bg-[var(--color-canvas-0)] text-[var(--color-ink-900)] shadow-none hover:border-[var(--color-canvas-4)] hover:bg-[var(--color-canvas-1)] active:bg-[var(--color-canvas-2)] [&_[data-button-indicator]]:border-current [&_[data-button-secondary]]:text-[var(--color-ink-600)]',
+        selected:
+          'border-[var(--color-accent-700)] bg-[var(--color-accent-700)] text-[var(--color-ink-0)] shadow-[var(--shadow-selected)] hover:bg-[var(--color-accent-600)] active:bg-[var(--color-accent-900)] [&_[data-button-indicator]]:border-[var(--color-ink-0)] [&_[data-button-indicator]]:bg-[var(--color-ink-0)] [&_[data-button-secondary]]:text-[var(--color-accent-200)]',
+        runway:
+          'border-[var(--color-canvas-3)] bg-[var(--color-canvas-2)] text-[var(--color-ink-900)] shadow-none hover:border-[var(--color-accent-600)] active:border-[var(--color-accent-700)]',
+        runwaySelected:
+          'border-[var(--color-accent-700)] bg-[var(--color-canvas-2)] text-[var(--color-ink-900)] shadow-[var(--shadow-selected)] hover:border-[var(--color-accent-700)] active:border-[var(--color-accent-900)]',
       },
       size: {
-        default: 'h-12 rounded-[var(--ab-radius-button)] px-5 text-sm',
-        sm: 'h-9 rounded-[var(--ab-radius-small)] px-3 text-xs',
-        mobileCta: 'h-[58px] rounded-[var(--ab-radius-button)] px-5 text-[15px]',
-        desktopCta: 'h-[54px] rounded-[var(--ab-radius-button)] px-5 text-[14px]',
-        choice: 'min-h-[52px] w-full rounded-[var(--ab-radius-choice)] px-3.5 py-2.5 text-left text-[15px]',
-        rail: 'min-h-[34px] rounded-[var(--ab-radius-small)] px-2.5 py-1 text-[12px]',
-        sheet: 'h-7 w-full rounded-[var(--ab-radius-small)] px-2 text-[12px]',
-        launcher: 'min-h-12 rounded-[var(--ab-radius-button)] px-4 text-[14px]',
+        default: 'h-[var(--control-md)] rounded-[var(--radius-2)] px-[var(--space-5)] text-[var(--type-body-size)]',
+        mobileCta: 'h-[var(--control-lg)] rounded-[var(--radius-2)] px-[var(--space-5)] text-[var(--type-body-size)]',
+        desktopCta: 'h-[var(--control-lg)] rounded-[var(--radius-2)] px-[var(--space-5)] text-[var(--type-body-size)]',
+        choice: 'min-h-[var(--control-md)] w-full rounded-[var(--radius-2)] px-[var(--space-3)] py-[var(--space-2)] text-left text-[var(--type-body-size)]',
+        rail: 'min-h-[var(--control-compact)] rounded-[var(--radius-1)] px-[var(--space-2)] py-[var(--space-1)] text-[var(--type-label-size)]',
+        sheet: 'h-[var(--control-compact)] w-full rounded-[var(--radius-1)] px-[var(--space-2)] text-[var(--type-label-size)]',
+        launcher: 'min-h-[var(--control-md)] rounded-[var(--radius-2)] px-[var(--space-4)] text-[var(--type-body-size)]',
         runway: 'h-full w-full rounded-none p-0 text-left',
-        icon: 'size-11 rounded-[var(--ab-radius-small)] p-0',
       },
     },
     defaultVariants: {
       size: 'default',
-      variant: 'primaryInk',
+      variant: 'primary',
     },
   },
 )

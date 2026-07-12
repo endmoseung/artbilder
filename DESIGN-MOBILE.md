@@ -14,7 +14,7 @@ Target: mobile-only product at exactly `390x844`. This is not the small version 
 
 - Mobile is implemented in `src/MobileExperience.tsx` with route layout in `src/styles/mobile.css` and `src/styles/mobile-result.css`.
 - User-facing controls use `src/components/ui/button.tsx`, a Tailwind CSS v4 + CVA primitive with `clsx`, `tailwind-merge`, and Radix Slot composition.
-- Mobile uses `Button` variants `primaryInk`, `softEditorial`, `choice`, `selectedChoice`, and `ghost`; route CSS may position controls and type anatomy but must not restyle button state recipes.
+- Mobile uses `Button` variants `primary`, `secondary`, `choice`, `selected`, and `ghost`; route CSS may position controls and type anatomy but must not restyle button state recipes.
 
 ## 1. Product Intent
 
@@ -56,28 +56,22 @@ The default first screen should never show all profile controls. A full question
 
 ### Palette
 
-| Role | Token | Value | Use |
-| --- | --- | --- | --- |
-| Canvas | `--m-canvas` | `#f7f3ee` | warm editorial base |
-| Paper | `--m-paper` | `#fffdf8` | decision sheet |
-| Ink | `--m-ink` | `#161514` | primary Korean text |
-| Muted | `--m-muted` | `#77706a` | captions |
-| Line | `--m-line` | `#ded6cc` | dividers, chips |
-| Charcoal | `--m-charcoal` | `#22201e` | CTA, selected control |
-| Clay | `--m-clay` | `#a65f42` | warm accent, progress |
-| Blue | `--m-blue` | `#4c6d8f` | cool styling contrast |
-| Green | `--m-green` | `#6f7f59` | natural outdoor/utility contrast |
+Mobile inherits the root token system:
 
-The mobile product is warm editorial, not black SaaS. Accent is used for decision state, not decoration.
+- Canvas family: `--color-canvas-0` through `--color-canvas-4`.
+- Ink family: `--color-ink-0`, `--color-ink-400`, `--color-ink-600`, `--color-ink-800`, `--color-ink-900`.
+- One accent family: `--color-accent-50`, `--color-accent-200`, `--color-accent-600`, `--color-accent-700`, `--color-accent-900`.
+
+The mobile product is warm editorial, not black SaaS. Accent is used only for active/selected state and focus, not decoration. Look image mattes use neutral canvas tokens; photographic colors remain inside the image assets.
 
 ### Typography
 
-- Korean UI: `Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, system sans.
-- Editorial display: use system serif only for short fashion labels, never dense Korean body copy.
+- Korean UI: `Pretendard Variable`, `Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, system sans.
+- Editorial display uses the same Korean-safe sans system; no arbitrary serif display type in production route CSS.
 - Letter spacing is `0`; Korean all-caps imitation is not allowed.
-- Decision question: 25-32px, weight 650-750, max two Korean lines.
-- Body/rationale: 14-16px, line-height 1.55-1.7, `word-break: keep-all`.
-- Labels: 11-12px, weight 650, restrained.
+- Decision question uses the Title token and max two Korean lines.
+- Body/rationale uses the Body token and `word-break: keep-all`.
+- Labels and captions use the Label/Caption tokens. Arbitrary weights such as `760`, `780`, `820`, and `850` are forbidden.
 
 ## 5. Components
 
@@ -96,7 +90,7 @@ The mobile product is warm editorial, not black SaaS. Accent is used for decisio
 - **Structure**: 3-4 pill or segmented choices in the lower safe zone.
 - **Reference**: Musinsa bottom filters and ThirdLove's single-step action.
 - **Rule**: target height 48px minimum, no tiny chips as primary controls.
-- **Implementation**: `MobileChoice` composes `Button` with `size="choice"` and switches only between `choice` and `selectedChoice`; secondary copy and the selected indicator are styled by the primitive variant.
+- **Implementation**: `MobileChoice` composes `Button` with `size="choice"` and switches only between `choice` and `selected`; secondary copy and the selected indicator are styled by the primitive variant.
 
 ### Verdict Sheet
 - **Structure**: fixed lower panel with title, formula, reason, primary CTA, and a handle to expand.
@@ -106,9 +100,9 @@ The mobile product is warm editorial, not black SaaS. Accent is used for decisio
 
 ### Mobile Button Inventory
 
-- Primary next/result CTA: `primaryInk` + `mobileCta`.
-- Saved favorite state: `softEditorial` + `mobileCta`.
-- Decision rows: `choice` or `selectedChoice` + `choice`.
+- Primary next/result CTA: `primary` + `mobileCta`.
+- Saved favorite state: `secondary` + `mobileCta`.
+- Decision rows: `choice` or `selected` + `choice`.
 - Rationale handle: `ghost` + `sheet`.
 
 ## 6. Motion & Interaction
@@ -120,7 +114,7 @@ The mobile product is warm editorial, not black SaaS. Accent is used for decisio
 
 ## 7. Accessibility & CJK
 
-- All interactive targets at least 44px tall.
+- All mobile interactive targets at least 48px tall.
 - Visible focus outline on choices and CTA.
 - `lang="ko"` and Korean copy uses `word-break: keep-all`.
 - No content is hidden behind a required login or email gate.

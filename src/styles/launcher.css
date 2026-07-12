@@ -2,43 +2,45 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px;
-  background: #f5f0e8;
-  color: #111;
+  padding: var(--space-6);
+  background: var(--color-canvas-1);
+  color: var(--color-ink-900);
 }
 
 .launcher-panel {
   width: min(760px, 100%);
-  border-top: 2px solid #050505;
-  border-bottom: 1px solid #d8d0c6;
-  padding: 42px 0;
+  border-top: 2px solid var(--color-ink-900);
+  border-bottom: 1px solid var(--color-canvas-3);
+  padding: var(--space-10) var(--space-0);
 }
 
 .launcher-panel > p:first-child {
-  margin: 0 0 16px;
-  color: #7f1d1d;
-  font-size: 12px;
-  font-weight: 850;
+  margin: var(--space-0) var(--space-0) var(--space-4);
+  color: var(--color-accent-600);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
 }
 
 .launcher-panel h1 {
   margin: 0;
-  font-size: 48px;
-  line-height: 1.04;
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line);
+  font-weight: var(--type-display-weight);
 }
 
 .launcher-panel h1 + p {
   width: min(620px, 100%);
-  margin: 18px 0 30px;
-  color: #716b63;
-  font-size: 16px;
-  line-height: 1.7;
+  margin: var(--space-5) var(--space-0) var(--space-8);
+  color: var(--color-ink-600);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
 }
 
 .launcher-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .launcher-actions a {

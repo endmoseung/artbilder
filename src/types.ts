@@ -1,6 +1,7 @@
 export type LookId = 'city' | 'office' | 'weekend' | 'evening' | 'rain' | 'dress'
 
 export type LookPhotoVariant = 'soft' | 'city' | 'balance'
+export type LookMatte = 'plain' | 'soft' | 'accent'
 
 export type Look = {
   readonly id: LookId
@@ -14,5 +15,5 @@ export type Look = {
   readonly keywords: readonly string[]
   readonly score: string
   readonly photo: LookPhotoVariant
-  readonly tone: string
+  readonly matte: LookMatte
 }

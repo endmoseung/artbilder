@@ -14,7 +14,7 @@ Target: desktop-only product at exactly `1440x1000`. This is not a responsive ex
 
 - Desktop is implemented in `src/DesktopExperience.tsx` with fixed workspace geometry in `src/styles/desktop.css`.
 - User-facing controls use `src/components/ui/button.tsx`, a Tailwind CSS v4 + CVA primitive with `clsx`, `tailwind-merge`, and Radix Slot composition.
-- Desktop uses `Button` variants `outlineFilter`, `selectedChoice`, `runwayCard`, `selectedRunwayCard`, `primaryInk`, and `softEditorial`; route CSS may style the runway image-card layout and tone backgrounds but must not duplicate primitive button state recipes.
+- Desktop uses `Button` variants `outline`, `selected`, `runway`, `runwaySelected`, `primary`, and `secondary`; route CSS may style runway image-card layout only and must not duplicate primitive button state recipes.
 
 ## 1. Product Intent
 
@@ -52,28 +52,23 @@ Mobile components should not be reused as desktop layout blocks. Desktop has rai
 
 ### Palette
 
-| Role | Token | Value | Use |
-| --- | --- | --- | --- |
-| Canvas | `--d-canvas` | `#f6f2ec` | warm worktable background |
-| Paper | `--d-paper` | `#fffdf9` | rails and editorial areas |
-| Ink | `--d-ink` | `#111111` | primary copy |
-| Muted | `--d-muted` | `#6e6a64` | captions |
-| Line | `--d-line` | `#d9d1c7` | grid separators |
-| Black | `--d-black` | `#050505` | editorial header and selected state |
-| Oxblood | `--d-oxblood` | `#7f1d1d` | ranked recommendation accent |
-| Moss | `--d-moss` | `#617052` | utility/natural accent |
-| Sky | `--d-sky` | `#c9d6e6` | cool contrast surfaces |
+Desktop inherits the root token system:
 
-The desktop product should use editorial black, warm paper, and a few fashion-material accents. Avoid one-note beige, dark-blue dashboards, and generic purple gradients.
+- Canvas family: `--color-canvas-0` through `--color-canvas-4`.
+- Ink family: `--color-ink-0`, `--color-ink-400`, `--color-ink-600`, `--color-ink-800`, `--color-ink-900`.
+- One accent family: `--color-accent-50`, `--color-accent-200`, `--color-accent-600`, `--color-accent-700`, `--color-accent-900`.
+
+The desktop product should feel like a Korean fashion editor's worktable: mostly neutral paper, precise ink, and one restrained accent for active state. Runway card mattes use neutral canvas tokens only; the photographic look assets carry color.
 
 ### Typography
 
-- Korean UI: `Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, system sans.
-- Editorial headlines: system serif for large Latin/Korean mixed display only when it improves fashion credibility.
-- Stage numbers and metadata: compact sans, 11-12px.
-- Look titles: 26-44px depending on concept.
-- Rationale: 14-16px, line-height 1.6, `word-break: keep-all`.
+- Korean UI: `Pretendard Variable`, `Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, system sans.
+- Editorial headlines use the Display token and stay Korean-safe.
+- Stage numbers and metadata use the Label/Caption tokens.
+- Look titles use Title or Display tokens.
+- Rationale uses the Body token and `word-break: keep-all`.
 - Do not use viewport-width font scaling.
+- Arbitrary weights such as `780`, `840`, `850`, `880`, and `900` are forbidden.
 
 ## 5. Components
 
@@ -81,13 +76,13 @@ The desktop product should use editorial black, warm paper, and a few fashion-ma
 - **Structure**: compact grouped controls, current context, privacy/local note.
 - **Reference**: W Concept category rail discipline, Vogue article metadata rail.
 - **Rule**: context is scannable, not a questionnaire page.
-- **Implementation**: rail choices compose `Button` with `size="rail"` and switch between `outlineFilter` and `selectedChoice`.
+- **Implementation**: rail choices compose `Button` with `size="rail"` and switch between `outline` and `selected`.
 
 ### Runway Comparison Stage
 - **Structure**: selected lead look plus 2-4 neighboring looks, each with number, silhouette label, and one reason.
 - **Reference**: `vogue-loewe.png`, `vogue-saint-laurent.png`, `vogue-ss-bottega.png`, `vogue-fw-chloe.png`.
 - **Rule**: multiple looks visible; full-body comparison is the product value.
-- **Implementation**: `RunwayLookButton` composes `Button` with `size="runway"` and switches between `runwayCard` and `selectedRunwayCard`; the desktop CSS owns image-card geometry and tone backgrounds only.
+- **Implementation**: `RunwayLookButton` composes `Button` with `size="runway"` and switches between `runway` and `runwaySelected`; the desktop CSS owns image-card geometry only.
 
 ### Editorial Commerce Module
 - **Structure**: image-led story band, product formula, Korean merch copy.
@@ -98,13 +93,13 @@ The desktop product should use editorial black, warm paper, and a few fashion-ma
 - **Structure**: selected look name, silhouette formula, why it fits the chosen profile, keywords, alternatives.
 - **Reference**: Vogue text rail and Korean commerce category bands.
 - **Rule**: concise bullets and formulas, no long cards.
-- **Implementation**: save CTA uses `Button` `size="desktopCta"` with `primaryInk`; saved state switches to `softEditorial`.
+- **Implementation**: save CTA uses `Button` `size="desktopCta"` with `primary`; saved state switches to `secondary`.
 
 ### Desktop Button Inventory
 
-- Profile filters: `outlineFilter` or `selectedChoice` + `rail`.
-- Runway look cards: composed `RunwayLookButton` using `runwayCard` or `selectedRunwayCard` + `runway`.
-- Save selected look: `primaryInk` or `softEditorial` + `desktopCta`.
+- Profile filters: `outline` or `selected` + `rail`.
+- Runway look cards: composed `RunwayLookButton` using `runway` or `runwaySelected` + `runway`.
+- Save selected look: `primary` or `secondary` + `desktopCta`.
 
 ## 6. Motion & Interaction
 

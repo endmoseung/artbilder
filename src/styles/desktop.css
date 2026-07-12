@@ -2,8 +2,8 @@
   width: 1440px;
   min-height: 1000px;
   overflow: hidden;
-  background: #f5f0e8;
-  color: #111;
+  background: var(--color-canvas-1);
+  color: var(--color-ink-900);
 }
 
 .desktop-top {
@@ -11,32 +11,35 @@
   display: grid;
   grid-template-columns: 260px 1fr 300px;
   align-items: center;
-  border-bottom: 1px solid #d8d0c6;
-  background: #fffdf8;
+  border-bottom: 1px solid var(--color-canvas-3);
+  background: var(--color-canvas-0);
 }
 
 .desktop-top a {
-  padding-left: 30px;
-  font-size: 30px;
-  font-weight: 880;
+  padding-left: var(--space-8);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-line);
 }
 
 .desktop-top nav {
   display: flex;
   justify-content: center;
-  gap: 34px;
-  font-size: 13px;
-  font-weight: 780;
+  gap: var(--space-8);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
 }
 
-.desktop-top nav span:first-child { color: #7f1d1d; }
+.desktop-top nav span:first-child { color: var(--color-accent-600); }
 
 .desktop-top p {
   justify-self: end;
-  margin: 0 30px 0 0;
-  color: #716b63;
-  font-size: 12px;
-  font-weight: 700;
+  margin: var(--space-0) var(--space-8) var(--space-0) var(--space-0);
+  color: var(--color-ink-600);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
 }
 
 .desktop-workspace {
@@ -47,43 +50,45 @@
 
 .profile-rail {
   position: relative;
-  padding: 34px 28px;
-  border-right: 1px solid #d8d0c6;
-  background: #f9f5ee;
+  padding: var(--space-8) var(--space-7);
+  border-right: 1px solid var(--color-canvas-3);
+  background: var(--color-canvas-2);
 }
 
 .profile-rail small,
 .rationale-rail small {
   display: block;
-  margin-bottom: 10px;
-  color: #716b63;
-  font-size: 11px;
-  font-weight: 780;
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-600);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-caption-line);
 }
 
 .profile-rail h1 {
-  margin: 0 0 24px;
-  font-size: 32px;
-  line-height: 1.08;
-  font-weight: 840;
+  margin: var(--space-0) var(--space-0) var(--space-6);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+  font-weight: var(--type-title-weight);
 }
 
 .desktop-control {
-  border-top: 1px solid #d8d0c6;
-  padding: 15px 0;
+  border-top: 1px solid var(--color-canvas-3);
+  padding: var(--space-4) var(--space-0);
 }
 
 .desktop-control h2 {
-  margin: 0 0 9px;
-  color: #716b63;
-  font-size: 12px;
-  font-weight: 780;
+  margin: var(--space-0) var(--space-0) var(--space-2);
+  color: var(--color-ink-600);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
 }
 
 .desktop-control div {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: var(--space-2);
 }
 
 .rail-button {
@@ -96,74 +101,68 @@
   right: 28px;
   bottom: 28px;
   margin: 0;
-  color: #716b63;
-  font-size: 12px;
-  line-height: 1.55;
+  color: var(--color-ink-600);
+  font-size: var(--type-label-size);
+  line-height: var(--type-body-line);
 }
 
 .runway-stage {
-  padding: 34px 32px 0;
+  padding: var(--space-8) var(--space-8) var(--space-0);
   overflow: hidden;
 }
 
 .stage-intro {
   height: 116px;
   text-align: center;
-  border-bottom: 1px solid #d8d0c6;
-  margin-bottom: 26px;
+  border-bottom: 1px solid var(--color-canvas-3);
+  margin-bottom: var(--space-6);
 }
 
 .stage-intro h1 {
   margin: 0;
-  font-size: 44px;
-  line-height: 1;
-  font-weight: 850;
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line);
+  font-weight: var(--type-display-weight);
 }
 
 .stage-intro p {
   width: 476px;
-  margin: 13px auto 0;
-  color: #716b63;
-  font-size: 14px;
-  line-height: 1.5;
+  margin: var(--space-3) auto var(--space-0);
+  color: var(--color-ink-600);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
 }
 
 .runway-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--space-2);
   height: 628px;
 }
 
 .runway-look {
   position: relative;
-  background: #d5dfeb;
   overflow: hidden;
 }
-
-.runway-look[data-tone="sand"] { background: #ece2d5; }
-
-.runway-look[data-tone="stone"] { background: #dfded4; }
 
 .runway-look > span {
   position: absolute;
   left: 16px;
   right: 16px;
   top: 20px;
-  color: rgba(17, 17, 17, .68);
-  font-size: 13px;
-  line-height: 1.35;
-  font-weight: 780;
+  color: var(--color-ink-600);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  font-weight: var(--type-label-weight);
 }
 
 .runway-look strong {
   position: absolute;
   left: 16px;
   bottom: 16px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 900;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, .42);
+  color: var(--color-ink-0);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-title-weight);
 }
 
 .desktop-figure {
@@ -177,88 +176,94 @@
 
 .desktop-formula-band {
   height: 154px;
-  margin-top: 22px;
+  margin-top: var(--space-6);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: #050505;
-  color: #fff;
+  background: var(--color-ink-900);
+  color: var(--color-ink-0);
 }
 
 .desktop-formula-band article {
-  padding: 22px 24px;
-  border-right: 1px solid rgba(255, 255, 255, .16);
+  padding: var(--space-6);
+  border-right: 1px solid color-mix(in srgb, var(--color-ink-0) 16%, transparent);
 }
 
 .desktop-formula-band small {
-  color: rgba(255, 255, 255, .58);
-  font-size: 11px;
-  font-weight: 780;
+  color: color-mix(in srgb, var(--color-ink-0) 58%, transparent);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-caption-line);
 }
 
 .desktop-formula-band h2 {
-  margin: 9px 0 9px;
-  font-size: 22px;
-  line-height: 1.14;
+  margin: var(--space-2) var(--space-0);
+  font-size: calc(var(--type-title-size) - var(--space-2));
+  line-height: var(--type-title-line);
+  font-weight: var(--type-title-weight);
 }
 
 .desktop-formula-band p {
   margin: 0;
-  color: rgba(255, 255, 255, .72);
-  font-size: 13px;
-  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-ink-0) 72%, transparent);
+  font-size: var(--type-label-size);
+  line-height: var(--type-body-line);
 }
 
 .rationale-rail {
-  padding: 34px 28px;
-  border-left: 1px solid #d8d0c6;
-  background: #fffdf8;
+  padding: var(--space-8) var(--space-7);
+  border-left: 1px solid var(--color-canvas-3);
+  background: var(--color-canvas-0);
 }
 
 .rationale-rail h2 {
-  margin: 0 0 8px;
-  font-size: 31px;
-  line-height: 1.08;
+  margin: var(--space-0) var(--space-0) var(--space-2);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+  font-weight: var(--type-title-weight);
 }
 
 .desktop-score {
-  margin: 0 0 22px;
-  color: #7f1d1d;
-  font-size: 48px;
-  line-height: .95;
-  font-weight: 850;
+  margin: var(--space-0) var(--space-0) var(--space-6);
+  color: var(--color-accent-600);
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line);
+  font-weight: var(--type-display-weight);
 }
 
 .rationale-rail section {
-  border-top: 1px solid #d8d0c6;
-  padding: 17px 0;
+  border-top: 1px solid var(--color-canvas-3);
+  padding: var(--space-4) var(--space-0);
 }
 
 .rationale-rail h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
+  margin: var(--space-0) var(--space-0) var(--space-2);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  font-weight: var(--type-label-weight);
 }
 
 .rationale-rail p {
-  margin: 0 0 8px;
-  color: #716b63;
-  font-size: 14px;
-  line-height: 1.58;
+  margin: var(--space-0) var(--space-0) var(--space-2);
+  color: var(--color-ink-600);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
 }
 
 .desktop-keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .desktop-keywords span {
-  border: 1px solid #d8d0c6;
-  padding: 8px 10px;
-  color: #716b63;
-  font-size: 12px;
+  border: 1px solid var(--color-canvas-3);
+  padding: var(--space-2);
+  color: var(--color-ink-600);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
 }
 
 .desktop-save {
   width: 100%;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }

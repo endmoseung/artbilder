@@ -99,7 +99,7 @@ function DesktopGroup({ children, label }: { readonly children: React.ReactNode;
 }
 
 function RailButton({ active, label, onClick, testId }: RailButtonProps) {
-  return <Button aria-pressed={active} className="rail-button" data-testid={testId} size="rail" variant={active ? 'selectedChoice' : 'outlineFilter'} onClick={onClick}>{label}</Button>
+  return <Button aria-pressed={active} className="rail-button" data-testid={testId} size="rail" variant={active ? 'selected' : 'outline'} onClick={onClick}>{label}</Button>
 }
 
 type RailButtonProps = {
@@ -140,7 +140,7 @@ type RunwayStageProps = {
 
 function RunwayLookButton({ active, look, lookId, onSelect }: RunwayLookButtonProps) {
   return (
-    <Button aria-pressed={active} className="runway-look" data-testid={`desktop-look-${lookId}`} data-tone={look.tone} size="runway" variant={active ? 'selectedRunwayCard' : 'runwayCard'} onClick={() => onSelect(lookId)}>
+    <Button aria-pressed={active} className="runway-look" data-testid={`desktop-look-${lookId}`} size="runway" variant={active ? 'runwaySelected' : 'runway'} onClick={() => onSelect(lookId)}>
       <span>{look.silhouette}</span>
       <LookFigure className="desktop-figure" label={`${look.title} 전신 룩`} variant={look.photo} />
       <strong>{look.number}</strong>
@@ -166,7 +166,7 @@ function RationaleRail({ isFavorite, lookId, onFavorite, profile }: RationaleRai
       <section><h3>선택 근거</h3><p>{look.rationale}</p><p>{look.adjustment}</p></section>
       <section><h3>현재 프로필</h3><p>{desktopLabels.height[profile.height]} · {desktopLabels.shoulder[profile.shoulder]} · {desktopLabels.proportion[profile.proportion]} · {desktopLabels.fit[profile.fit]}</p></section>
       <section><h3>검색어</h3><div className="desktop-keywords">{look.keywords.map((word) => <span key={word}>{word}</span>)}</div></section>
-      <Button className="desktop-save" size="desktopCta" variant={isFavorite ? 'softEditorial' : 'primaryInk'} onClick={onFavorite} data-testid="desktop-favorite">{isFavorite ? '즐겨찾기 저장됨' : '선택 룩 저장'}</Button>
+      <Button className="desktop-save" size="desktopCta" variant={isFavorite ? 'selected' : 'primary'} onClick={onFavorite} data-testid="desktop-favorite">{isFavorite ? '✓ 즐겨찾기에 저장됨' : '선택 룩 저장'}</Button>
     </aside>
   )
 }

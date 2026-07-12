@@ -76,7 +76,7 @@ function MobileHeader({ step }: { readonly step: MobileStep }) {
 function MobileDecision({ look, onNext, onProfile, profile, step }: MobileDecisionProps) {
   return (
     <>
-      <section className="mobile-look-plate" data-tone={look.tone} aria-label="현재 전신 실루엣">
+      <section className="mobile-look-plate" data-matte={look.matte} aria-label="현재 전신 실루엣">
         <span className="mobile-kicker">오늘의 선</span>
         <span className="mobile-look-number">{look.number}</span>
         <LookFigure className="mobile-figure" label={`${look.title} 전신 룩`} variant={look.photo} />
@@ -89,7 +89,7 @@ function MobileDecision({ look, onNext, onProfile, profile, step }: MobileDecisi
         <h2>{mobileQuestion(step)}</h2>
         <div className="mobile-choice-list">{renderMobileChoices(step, profile, onProfile)}</div>
         <p className="mobile-local-note">선택한 스타일 프로필은 이 브라우저에만 저장됩니다.</p>
-        <Button className="mobile-fixed-cta" size="mobileCta" variant="primaryInk" onClick={onNext} data-testid="mobile-next">
+        <Button className="mobile-fixed-cta" size="mobileCta" variant="primary" onClick={onNext} data-testid="mobile-next">
           {step === 'condition' ? '오늘의 전신 룩 보기' : '다음 선택'}
         </Button>
       </section>
@@ -129,7 +129,7 @@ function renderMobileChoices(step: MobileStep, profile: MobileProfile, onProfile
 
 function MobileChoice({ active, label, onClick, testId }: MobileChoiceProps) {
   return (
-    <Button aria-pressed={active} className="mobile-choice" data-testid={testId} size="choice" variant={active ? 'selectedChoice' : 'choice'} onClick={onClick}>
+    <Button aria-pressed={active} className="mobile-choice" data-testid={testId} size="choice" variant={active ? 'selected' : 'choice'} onClick={onClick}>
       <span>
         <strong>{label[0]}</strong>
         <small data-button-secondary>{label[1]}</small>
@@ -149,11 +149,7 @@ type MobileChoiceProps = {
 function MobileVerdict({ expanded, isFavorite, look, onExpand, onFavorite }: MobileVerdictProps) {
   return (
     <>
-      <section className="mobile-result-stage" data-tone={look.tone} aria-label="오늘의 전신 룩 결과">
-        <div className="mobile-result-title">
-          <p>서울의 오늘, 많이 걷는 일정</p>
-          <h1>{look.shortTitle}의 균형</h1>
-        </div>
+      <section className="mobile-result-stage" data-matte={look.matte} aria-label="오늘의 전신 룩 결과">
         <LookFigure className="mobile-result-figure" label={`${look.title} 결과 전신 룩`} variant={look.photo} />
       </section>
       <section className={`mobile-verdict-sheet ${expanded ? 'is-expanded' : ''}`} aria-label="추천 근거">
@@ -161,7 +157,10 @@ function MobileVerdict({ expanded, isFavorite, look, onExpand, onFavorite }: Mob
           추천 근거 {expanded ? '접기' : '펼치기'}
         </Button>
         <div className="sheet-row">
-          <h2 data-testid="mobile-result-title">{look.number} {look.title}</h2>
+          <div className="sheet-title-group">
+            <span>{look.number}</span>
+            <h1 data-testid="mobile-result-title">{look.title}</h1>
+          </div>
           <strong>{look.score}</strong>
         </div>
         <p>{look.formula}</p>
@@ -172,8 +171,8 @@ function MobileVerdict({ expanded, isFavorite, look, onExpand, onFavorite }: Mob
             <div>{look.keywords.map((word) => <span key={word}>{word}</span>)}</div>
           </div>
         ) : null}
-        <Button className="mobile-fixed-cta" size="mobileCta" variant={isFavorite ? 'softEditorial' : 'primaryInk'} onClick={onFavorite} data-testid="mobile-favorite">
-          {isFavorite ? '즐겨찾기 저장됨' : '이 룩 저장'}
+        <Button aria-pressed={isFavorite} className="mobile-fixed-cta" size="mobileCta" variant={isFavorite ? 'selected' : 'primary'} onClick={onFavorite} data-testid="mobile-favorite">
+          {isFavorite ? '✓ 즐겨찾기에 저장됨' : '이 룩 저장'}
         </Button>
       </section>
     </>
